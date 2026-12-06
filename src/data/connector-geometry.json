@@ -1,0 +1,2094 @@
+{
+  "74HC138.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 57.6,
+      "h": 23.76
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0terminal",
+        "cx": 3.6,
+        "cy": 22.6805,
+        "name": "A",
+        "pin": {
+          "id": "connector0pin",
+          "cx": 3.6,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector0terminal",
+          "cx": 3.6,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 1,
+        "id": "connector1terminal",
+        "cx": 10.8,
+        "cy": 22.6805,
+        "name": "B",
+        "pin": {
+          "id": "connector1pin",
+          "cx": 10.8,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector1terminal",
+          "cx": 10.8,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 2,
+        "id": "connector2terminal",
+        "cx": 17.9995,
+        "cy": 22.6805,
+        "name": "C",
+        "pin": {
+          "id": "connector2pin",
+          "cx": 17.9995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector2terminal",
+          "cx": 17.9995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 3,
+        "id": "connector3terminal",
+        "cx": 25.198999999999998,
+        "cy": 22.6805,
+        "name": "G2A",
+        "pin": {
+          "id": "connector3pin",
+          "cx": 25.198999999999998,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector3terminal",
+          "cx": 25.198999999999998,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 4,
+        "id": "connector4terminal",
+        "cx": 32.399,
+        "cy": 22.6805,
+        "name": "G2B",
+        "pin": {
+          "id": "connector4pin",
+          "cx": 32.399,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector4terminal",
+          "cx": 32.399,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 5,
+        "id": "connector5terminal",
+        "cx": 39.600500000000004,
+        "cy": 22.6805,
+        "name": "G1",
+        "pin": {
+          "id": "connector5pin",
+          "cx": 39.600500000000004,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector5terminal",
+          "cx": 39.600500000000004,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 6,
+        "id": "connector6terminal",
+        "cx": 46.799,
+        "cy": 22.6805,
+        "name": "Y7",
+        "pin": {
+          "id": "connector6pin",
+          "cx": 46.799,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector6terminal",
+          "cx": 46.799,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 7,
+        "id": "connector7terminal",
+        "cx": 53.998999999999995,
+        "cy": 22.6805,
+        "name": "GND",
+        "pin": {
+          "id": "connector7pin",
+          "cx": 53.998999999999995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector7terminal",
+          "cx": 53.998999999999995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 8,
+        "id": "connector8terminal",
+        "cx": 53.998999999999995,
+        "cy": 1.08,
+        "name": "Y6",
+        "pin": {
+          "id": "connector8pin",
+          "cx": 53.998999999999995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector8terminal",
+          "cx": 53.998999999999995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 9,
+        "id": "connector9terminal",
+        "cx": 46.799,
+        "cy": 1.08,
+        "name": "Y5",
+        "pin": {
+          "id": "connector9pin",
+          "cx": 46.799,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector9terminal",
+          "cx": 46.799,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 10,
+        "id": "connector10terminal",
+        "cx": 39.600500000000004,
+        "cy": 1.08,
+        "name": "Y4",
+        "pin": {
+          "id": "connector10pin",
+          "cx": 39.600500000000004,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector10terminal",
+          "cx": 39.600500000000004,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 11,
+        "id": "connector11terminal",
+        "cx": 32.399,
+        "cy": 1.08,
+        "name": "Y3",
+        "pin": {
+          "id": "connector11pin",
+          "cx": 32.399,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector11terminal",
+          "cx": 32.399,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 12,
+        "id": "connector12terminal",
+        "cx": 25.198999999999998,
+        "cy": 1.08,
+        "name": "Y2",
+        "pin": {
+          "id": "connector12pin",
+          "cx": 25.198999999999998,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector12terminal",
+          "cx": 25.198999999999998,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 13,
+        "id": "connector13terminal",
+        "cx": 17.9995,
+        "cy": 1.08,
+        "name": "Y1",
+        "pin": {
+          "id": "connector13pin",
+          "cx": 17.9995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector13terminal",
+          "cx": 17.9995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 14,
+        "id": "connector14terminal",
+        "cx": 10.8,
+        "cy": 1.08,
+        "name": "Y0",
+        "pin": {
+          "id": "connector14pin",
+          "cx": 10.8,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector14terminal",
+          "cx": 10.8,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 15,
+        "id": "connector15terminal",
+        "cx": 3.6,
+        "cy": 1.08,
+        "name": "VCC",
+        "pin": {
+          "id": "connector15pin",
+          "cx": 3.6,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector15terminal",
+          "cx": 3.6,
+          "cy": 1.08
+        }
+      }
+    ]
+  },
+  "74HC595.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 57.6,
+      "h": 23.76
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0terminal",
+        "cx": 3.6,
+        "cy": 22.6805,
+        "name": "Q1",
+        "pin": {
+          "id": "connector0pin",
+          "cx": 3.6,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector0terminal",
+          "cx": 3.6,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 1,
+        "id": "connector1terminal",
+        "cx": 10.8,
+        "cy": 22.6805,
+        "name": "Q2",
+        "pin": {
+          "id": "connector1pin",
+          "cx": 10.8,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector1terminal",
+          "cx": 10.8,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 2,
+        "id": "connector2terminal",
+        "cx": 17.9995,
+        "cy": 22.6805,
+        "name": "Q3",
+        "pin": {
+          "id": "connector2pin",
+          "cx": 17.9995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector2terminal",
+          "cx": 17.9995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 3,
+        "id": "connector3terminal",
+        "cx": 25.198999999999998,
+        "cy": 22.6805,
+        "name": "Q4",
+        "pin": {
+          "id": "connector3pin",
+          "cx": 25.198999999999998,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector3terminal",
+          "cx": 25.198999999999998,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 4,
+        "id": "connector4terminal",
+        "cx": 32.399,
+        "cy": 22.6805,
+        "name": "Q5",
+        "pin": {
+          "id": "connector4pin",
+          "cx": 32.399,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector4terminal",
+          "cx": 32.399,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 5,
+        "id": "connector5terminal",
+        "cx": 39.600500000000004,
+        "cy": 22.6805,
+        "name": "Q6",
+        "pin": {
+          "id": "connector5pin",
+          "cx": 39.600500000000004,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector5terminal",
+          "cx": 39.600500000000004,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 6,
+        "id": "connector6terminal",
+        "cx": 46.799,
+        "cy": 22.6805,
+        "name": "Q7",
+        "pin": {
+          "id": "connector6pin",
+          "cx": 46.799,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector6terminal",
+          "cx": 46.799,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 7,
+        "id": "connector7terminal",
+        "cx": 53.998999999999995,
+        "cy": 22.6805,
+        "name": "GND",
+        "pin": {
+          "id": "connector7pin",
+          "cx": 53.998999999999995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector7terminal",
+          "cx": 53.998999999999995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 8,
+        "id": "connector8terminal",
+        "cx": 53.998999999999995,
+        "cy": 1.08,
+        "name": "Q7'",
+        "pin": {
+          "id": "connector8pin",
+          "cx": 53.998999999999995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector8terminal",
+          "cx": 53.998999999999995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 9,
+        "id": "connector9terminal",
+        "cx": 46.799,
+        "cy": 1.08,
+        "name": "MR",
+        "pin": {
+          "id": "connector9pin",
+          "cx": 46.799,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector9terminal",
+          "cx": 46.799,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 10,
+        "id": "connector10terminal",
+        "cx": 39.600500000000004,
+        "cy": 1.08,
+        "name": "SH_CP",
+        "pin": {
+          "id": "connector10pin",
+          "cx": 39.600500000000004,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector10terminal",
+          "cx": 39.600500000000004,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 11,
+        "id": "connector11terminal",
+        "cx": 32.399,
+        "cy": 1.08,
+        "name": "ST_CP",
+        "pin": {
+          "id": "connector11pin",
+          "cx": 32.399,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector11terminal",
+          "cx": 32.399,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 12,
+        "id": "connector12terminal",
+        "cx": 25.198999999999998,
+        "cy": 1.08,
+        "name": "OE",
+        "pin": {
+          "id": "connector12pin",
+          "cx": 25.198999999999998,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector12terminal",
+          "cx": 25.198999999999998,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 13,
+        "id": "connector13terminal",
+        "cx": 17.9995,
+        "cy": 1.08,
+        "name": "DS",
+        "pin": {
+          "id": "connector13pin",
+          "cx": 17.9995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector13terminal",
+          "cx": 17.9995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 14,
+        "id": "connector14terminal",
+        "cx": 10.8,
+        "cy": 1.08,
+        "name": "Q0",
+        "pin": {
+          "id": "connector14pin",
+          "cx": 10.8,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector14terminal",
+          "cx": 10.8,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 15,
+        "id": "connector15terminal",
+        "cx": 3.6,
+        "cy": 1.08,
+        "name": "VCC",
+        "pin": {
+          "id": "connector15pin",
+          "cx": 3.6,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector15terminal",
+          "cx": 3.6,
+          "cy": 1.08
+        }
+      }
+    ]
+  },
+  "74HC595_bb.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 57.6,
+      "h": 23.76
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0terminal",
+        "cx": 3.6,
+        "cy": 22.6805,
+        "name": "Q1",
+        "pin": {
+          "id": "connector0pin",
+          "cx": 3.6,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector0terminal",
+          "cx": 3.6,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 1,
+        "id": "connector1terminal",
+        "cx": 10.8,
+        "cy": 22.6805,
+        "name": "Q2",
+        "pin": {
+          "id": "connector1pin",
+          "cx": 10.8,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector1terminal",
+          "cx": 10.8,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 2,
+        "id": "connector2terminal",
+        "cx": 17.9995,
+        "cy": 22.6805,
+        "name": "Q3",
+        "pin": {
+          "id": "connector2pin",
+          "cx": 17.9995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector2terminal",
+          "cx": 17.9995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 3,
+        "id": "connector3terminal",
+        "cx": 25.198999999999998,
+        "cy": 22.6805,
+        "name": "Q4",
+        "pin": {
+          "id": "connector3pin",
+          "cx": 25.198999999999998,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector3terminal",
+          "cx": 25.198999999999998,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 4,
+        "id": "connector4terminal",
+        "cx": 32.399,
+        "cy": 22.6805,
+        "name": "Q5",
+        "pin": {
+          "id": "connector4pin",
+          "cx": 32.399,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector4terminal",
+          "cx": 32.399,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 5,
+        "id": "connector5terminal",
+        "cx": 39.600500000000004,
+        "cy": 22.6805,
+        "name": "Q6",
+        "pin": {
+          "id": "connector5pin",
+          "cx": 39.600500000000004,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector5terminal",
+          "cx": 39.600500000000004,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 6,
+        "id": "connector6terminal",
+        "cx": 46.799,
+        "cy": 22.6805,
+        "name": "Q7",
+        "pin": {
+          "id": "connector6pin",
+          "cx": 46.799,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector6terminal",
+          "cx": 46.799,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 7,
+        "id": "connector7terminal",
+        "cx": 53.998999999999995,
+        "cy": 22.6805,
+        "name": "GND",
+        "pin": {
+          "id": "connector7pin",
+          "cx": 53.998999999999995,
+          "cy": 22.198
+        },
+        "terminal": {
+          "id": "connector7terminal",
+          "cx": 53.998999999999995,
+          "cy": 22.6805
+        }
+      },
+      {
+        "number": 8,
+        "id": "connector8terminal",
+        "cx": 53.998999999999995,
+        "cy": 1.08,
+        "name": "Q7'",
+        "pin": {
+          "id": "connector8pin",
+          "cx": 53.998999999999995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector8terminal",
+          "cx": 53.998999999999995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 9,
+        "id": "connector9terminal",
+        "cx": 46.799,
+        "cy": 1.08,
+        "name": "MR",
+        "pin": {
+          "id": "connector9pin",
+          "cx": 46.799,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector9terminal",
+          "cx": 46.799,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 10,
+        "id": "connector10terminal",
+        "cx": 39.600500000000004,
+        "cy": 1.08,
+        "name": "SH_CP",
+        "pin": {
+          "id": "connector10pin",
+          "cx": 39.600500000000004,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector10terminal",
+          "cx": 39.600500000000004,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 11,
+        "id": "connector11terminal",
+        "cx": 32.399,
+        "cy": 1.08,
+        "name": "ST_CP",
+        "pin": {
+          "id": "connector11pin",
+          "cx": 32.399,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector11terminal",
+          "cx": 32.399,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 12,
+        "id": "connector12terminal",
+        "cx": 25.198999999999998,
+        "cy": 1.08,
+        "name": "OE",
+        "pin": {
+          "id": "connector12pin",
+          "cx": 25.198999999999998,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector12terminal",
+          "cx": 25.198999999999998,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 13,
+        "id": "connector13terminal",
+        "cx": 17.9995,
+        "cy": 1.08,
+        "name": "DS",
+        "pin": {
+          "id": "connector13pin",
+          "cx": 17.9995,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector13terminal",
+          "cx": 17.9995,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 14,
+        "id": "connector14terminal",
+        "cx": 10.8,
+        "cy": 1.08,
+        "name": "Q0",
+        "pin": {
+          "id": "connector14pin",
+          "cx": 10.8,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector14terminal",
+          "cx": 10.8,
+          "cy": 1.08
+        }
+      },
+      {
+        "number": 15,
+        "id": "connector15terminal",
+        "cx": 3.6,
+        "cy": 1.08,
+        "name": "VCC",
+        "pin": {
+          "id": "connector15pin",
+          "cx": 3.6,
+          "cy": 1.5625
+        },
+        "terminal": {
+          "id": "connector15terminal",
+          "cx": 3.6,
+          "cy": 1.08
+        }
+      }
+    ]
+  },
+  "arduino_uno.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 212.372,
+      "h": 151.2
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 161.972,
+        "cy": 144,
+        "name": "A0",
+        "pin": {
+          "id": "connector0pin",
+          "cx": 161.972,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 169.172,
+        "cy": 144,
+        "name": "A1",
+        "pin": {
+          "id": "connector1pin",
+          "cx": 169.172,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 176.372,
+        "cy": 144,
+        "name": "A2",
+        "pin": {
+          "id": "connector2pin",
+          "cx": 176.372,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 3,
+        "id": "connector3pin",
+        "cx": 183.573,
+        "cy": 144,
+        "name": "A3",
+        "pin": {
+          "id": "connector3pin",
+          "cx": 183.573,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 4,
+        "id": "connector4pin",
+        "cx": 190.772,
+        "cy": 144,
+        "name": "A4/SDA",
+        "pin": {
+          "id": "connector4pin",
+          "cx": 190.772,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 5,
+        "id": "connector5pin",
+        "cx": 197.972,
+        "cy": 144,
+        "name": "A5/SCL",
+        "pin": {
+          "id": "connector5pin",
+          "cx": 197.972,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 39,
+        "id": "connector39pin",
+        "cx": 198.333,
+        "cy": 64.8,
+        "name": "ICSP MISO",
+        "pin": {
+          "id": "connector39pin",
+          "cx": 198.333,
+          "cy": 64.8
+        },
+        "terminal": null
+      },
+      {
+        "number": 40,
+        "id": "connector40pin",
+        "cx": 205.532,
+        "cy": 64.8,
+        "name": "5V",
+        "pin": {
+          "id": "connector40pin",
+          "cx": 205.532,
+          "cy": 64.8
+        },
+        "terminal": null
+      },
+      {
+        "number": 41,
+        "id": "connector41pin",
+        "cx": 198.333,
+        "cy": 72,
+        "name": "ICSP SCK",
+        "pin": {
+          "id": "connector41pin",
+          "cx": 198.333,
+          "cy": 72
+        },
+        "terminal": null
+      },
+      {
+        "number": 42,
+        "id": "connector42pin",
+        "cx": 205.532,
+        "cy": 72,
+        "name": "ICSP MOSI",
+        "pin": {
+          "id": "connector42pin",
+          "cx": 205.532,
+          "cy": 72
+        },
+        "terminal": null
+      },
+      {
+        "number": 43,
+        "id": "connector43pin",
+        "cx": 198.333,
+        "cy": 79.2,
+        "name": "RESET",
+        "pin": {
+          "id": "connector43pin",
+          "cx": 198.333,
+          "cy": 79.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 44,
+        "id": "connector44pin",
+        "cx": 205.532,
+        "cy": 79.2,
+        "name": "GND",
+        "pin": {
+          "id": "connector44pin",
+          "cx": 205.532,
+          "cy": 79.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 45,
+        "id": "connector45pin",
+        "cx": 77.012,
+        "cy": 16.56,
+        "name": "ICSP2 MISO",
+        "pin": {
+          "id": "connector45pin",
+          "cx": 77.012,
+          "cy": 16.56
+        },
+        "terminal": null
+      },
+      {
+        "number": 46,
+        "id": "connector46pin",
+        "cx": 77.012,
+        "cy": 23.76,
+        "name": "5V",
+        "pin": {
+          "id": "connector46pin",
+          "cx": 77.012,
+          "cy": 23.76
+        },
+        "terminal": null
+      },
+      {
+        "number": 47,
+        "id": "connector47pin",
+        "cx": 69.812,
+        "cy": 16.56,
+        "name": "ICSP2 SCK",
+        "pin": {
+          "id": "connector47pin",
+          "cx": 69.812,
+          "cy": 16.56
+        },
+        "terminal": null
+      },
+      {
+        "number": 48,
+        "id": "connector48pin",
+        "cx": 69.812,
+        "cy": 23.76,
+        "name": "ICSP2 MOSI",
+        "pin": {
+          "id": "connector48pin",
+          "cx": 69.812,
+          "cy": 23.76
+        },
+        "terminal": null
+      },
+      {
+        "number": 49,
+        "id": "connector49pin",
+        "cx": 62.611,
+        "cy": 16.56,
+        "name": "RESET2",
+        "pin": {
+          "id": "connector49pin",
+          "cx": 62.611,
+          "cy": 16.56
+        },
+        "terminal": null
+      },
+      {
+        "number": 50,
+        "id": "connector50pin",
+        "cx": 62.611,
+        "cy": 23.76,
+        "name": "GND",
+        "pin": {
+          "id": "connector50pin",
+          "cx": 62.611,
+          "cy": 23.76
+        },
+        "terminal": null
+      },
+      {
+        "number": 51,
+        "id": "connector51pin",
+        "cx": 136.051,
+        "cy": 7.2,
+        "name": "D8",
+        "pin": {
+          "id": "connector51pin",
+          "cx": 136.051,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 52,
+        "id": "connector52pin",
+        "cx": 128.852,
+        "cy": 7.2,
+        "name": "D9 PWM",
+        "pin": {
+          "id": "connector52pin",
+          "cx": 128.852,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 53,
+        "id": "connector53pin",
+        "cx": 121.652,
+        "cy": 7.2,
+        "name": "D10 PWM/SS",
+        "pin": {
+          "id": "connector53pin",
+          "cx": 121.652,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 54,
+        "id": "connector54pin",
+        "cx": 114.452,
+        "cy": 7.2,
+        "name": "D11 PWM/MOSI",
+        "pin": {
+          "id": "connector54pin",
+          "cx": 114.452,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 55,
+        "id": "connector55pin",
+        "cx": 107.252,
+        "cy": 7.2,
+        "name": "D12/MISO",
+        "pin": {
+          "id": "connector55pin",
+          "cx": 107.252,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 56,
+        "id": "connector56pin",
+        "cx": 100.052,
+        "cy": 7.2,
+        "name": "D13/SCK",
+        "pin": {
+          "id": "connector56pin",
+          "cx": 100.052,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 57,
+        "id": "connector57pin",
+        "cx": 92.852,
+        "cy": 7.2,
+        "name": "GND",
+        "pin": {
+          "id": "connector57pin",
+          "cx": 92.852,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 58,
+        "id": "connector58pin",
+        "cx": 85.652,
+        "cy": 7.2,
+        "name": "AREF",
+        "pin": {
+          "id": "connector58pin",
+          "cx": 85.652,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 59,
+        "id": "connector59pin",
+        "cx": 78.452,
+        "cy": 7.2,
+        "name": "A4/SDA",
+        "pin": {
+          "id": "connector59pin",
+          "cx": 78.452,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 60,
+        "id": "connector60pin",
+        "cx": 71.251,
+        "cy": 7.2,
+        "name": "A5/SCL",
+        "pin": {
+          "id": "connector60pin",
+          "cx": 71.251,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 61,
+        "id": "connector61pin",
+        "cx": 197.972,
+        "cy": 7.2,
+        "name": "D0/RX",
+        "pin": {
+          "id": "connector61pin",
+          "cx": 197.972,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 62,
+        "id": "connector62pin",
+        "cx": 190.772,
+        "cy": 7.2,
+        "name": "D1/TX",
+        "pin": {
+          "id": "connector62pin",
+          "cx": 190.772,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 63,
+        "id": "connector63pin",
+        "cx": 183.573,
+        "cy": 7.2,
+        "name": "D2",
+        "pin": {
+          "id": "connector63pin",
+          "cx": 183.573,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 64,
+        "id": "connector64pin",
+        "cx": 176.372,
+        "cy": 7.2,
+        "name": "D3 PWM",
+        "pin": {
+          "id": "connector64pin",
+          "cx": 176.372,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 65,
+        "id": "connector65pin",
+        "cx": 169.172,
+        "cy": 7.2,
+        "name": "D4",
+        "pin": {
+          "id": "connector65pin",
+          "cx": 169.172,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 66,
+        "id": "connector66pin",
+        "cx": 161.972,
+        "cy": 7.2,
+        "name": "D5 PWM",
+        "pin": {
+          "id": "connector66pin",
+          "cx": 161.972,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 67,
+        "id": "connector67pin",
+        "cx": 154.772,
+        "cy": 7.2,
+        "name": "D6 PWM",
+        "pin": {
+          "id": "connector67pin",
+          "cx": 154.772,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 68,
+        "id": "connector68pin",
+        "cx": 147.573,
+        "cy": 7.2,
+        "name": "D7",
+        "pin": {
+          "id": "connector68pin",
+          "cx": 147.573,
+          "cy": 7.2
+        },
+        "terminal": null
+      },
+      {
+        "number": 84,
+        "id": "connector84pin",
+        "cx": 104.372,
+        "cy": 144,
+        "name": "ioref",
+        "pin": {
+          "id": "connector84pin",
+          "cx": 104.372,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 85,
+        "id": "connector85pin",
+        "cx": 111.573,
+        "cy": 144,
+        "name": "RESET",
+        "pin": {
+          "id": "connector85pin",
+          "cx": 111.573,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 86,
+        "id": "connector86pin",
+        "cx": 118.772,
+        "cy": 144,
+        "name": "3V3",
+        "pin": {
+          "id": "connector86pin",
+          "cx": 118.772,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 87,
+        "id": "connector87pin",
+        "cx": 125.972,
+        "cy": 144,
+        "name": "5V",
+        "pin": {
+          "id": "connector87pin",
+          "cx": 125.972,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 88,
+        "id": "connector88pin",
+        "cx": 133.172,
+        "cy": 144,
+        "name": "GND",
+        "pin": {
+          "id": "connector88pin",
+          "cx": 133.172,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 89,
+        "id": "connector89pin",
+        "cx": 140.372,
+        "cy": 144,
+        "name": "GND",
+        "pin": {
+          "id": "connector89pin",
+          "cx": 140.372,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 90,
+        "id": "connector90pin",
+        "cx": 147.573,
+        "cy": 144,
+        "name": "VIN",
+        "pin": {
+          "id": "connector90pin",
+          "cx": 147.573,
+          "cy": 144
+        },
+        "terminal": null
+      },
+      {
+        "number": 91,
+        "id": "connector91pin",
+        "cx": 97.172,
+        "cy": 144,
+        "name": "N/C",
+        "pin": {
+          "id": "connector91pin",
+          "cx": 97.172,
+          "cy": 144
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "bc327.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 21.6,
+      "h": 24
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 3.6,
+        "cy": 21.6,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 3.6,
+          "cy": 21.6
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 10.8,
+        "cy": 21.6,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 10.8,
+          "cy": 21.6
+        },
+        "terminal": null
+      },
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 18,
+        "cy": 21.6,
+        "name": null,
+        "pin": {
+          "id": "connector2pin",
+          "cx": 18,
+          "cy": 21.6
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "breadboard.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 468.238,
+      "h": 151.2
+    },
+    "connectors": []
+  },
+  "Buzzer-v15_breadboard.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 56.693,
+      "h": 56.693
+    },
+    "connectors": [
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 9.922,
+        "cy": 17.716,
+        "name": null,
+        "pin": {
+          "id": "connector2pin",
+          "cx": 9.922,
+          "cy": 17.716
+        },
+        "terminal": null
+      },
+      {
+        "number": 3,
+        "id": "connector3pin",
+        "cx": 46.743,
+        "cy": 38.977,
+        "name": null,
+        "pin": {
+          "id": "connector3pin",
+          "cx": 46.743,
+          "cy": 38.977
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "lcd_i2c.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 60,
+      "h": 40
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 10,
+        "cy": 34,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 10,
+          "cy": 34
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 20,
+        "cy": 34,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 20,
+          "cy": 34
+        },
+        "terminal": null
+      },
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 30,
+        "cy": 34,
+        "name": null,
+        "pin": {
+          "id": "connector2pin",
+          "cx": 30,
+          "cy": 34
+        },
+        "terminal": null
+      },
+      {
+        "number": 3,
+        "id": "connector3pin",
+        "cx": 40,
+        "cy": 34,
+        "name": null,
+        "pin": {
+          "id": "connector3pin",
+          "cx": 40,
+          "cy": 34
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "ldr.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 24.328,
+      "h": 10.932
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 0.784,
+        "cy": 4.784,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 0.784,
+          "cy": 4.784
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 22.385,
+        "cy": 4.784,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 22.385,
+          "cy": 4.784
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "matrix.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 72,
+      "h": 72
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 4.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 4.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 13.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 13.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 22.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector2pin",
+          "cx": 22.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 3,
+        "id": "connector3pin",
+        "cx": 31.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector3pin",
+          "cx": 31.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 4,
+        "id": "connector4pin",
+        "cx": 40.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector4pin",
+          "cx": 40.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 5,
+        "id": "connector5pin",
+        "cx": 49.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector5pin",
+          "cx": 49.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 6,
+        "id": "connector6pin",
+        "cx": 58.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector6pin",
+          "cx": 58.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 7,
+        "id": "connector7pin",
+        "cx": 67.5,
+        "cy": 63,
+        "name": null,
+        "pin": {
+          "id": "connector7pin",
+          "cx": 67.5,
+          "cy": 63
+        },
+        "terminal": null
+      },
+      {
+        "number": 8,
+        "id": "connector8pin",
+        "cx": 67.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector8pin",
+          "cx": 67.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 9,
+        "id": "connector9pin",
+        "cx": 58.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector9pin",
+          "cx": 58.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 10,
+        "id": "connector10pin",
+        "cx": 49.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector10pin",
+          "cx": 49.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 11,
+        "id": "connector11pin",
+        "cx": 40.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector11pin",
+          "cx": 40.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 12,
+        "id": "connector12pin",
+        "cx": 31.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector12pin",
+          "cx": 31.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 13,
+        "id": "connector13pin",
+        "cx": 22.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector13pin",
+          "cx": 22.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 14,
+        "id": "connector14pin",
+        "cx": 13.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector14pin",
+          "cx": 13.5,
+          "cy": 9
+        },
+        "terminal": null
+      },
+      {
+        "number": 15,
+        "id": "connector15pin",
+        "cx": 4.5,
+        "cy": 9,
+        "name": null,
+        "pin": {
+          "id": "connector15pin",
+          "cx": 4.5,
+          "cy": 9
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "microphone.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 35.1,
+      "h": 25.039
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 14.449,
+        "cy": 15.172,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 14.449,
+          "cy": 15.172
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 21.68,
+        "cy": 15.172,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 21.68,
+          "cy": 15.172
+        },
+        "terminal": null
+      }
+    ]
+  },
+  "sparkfun-displays_lcd-16x2_breadboard.svg": {
+    "viewBox": {
+      "x": 0,
+      "y": 0,
+      "w": 227.348,
+      "h": 102.623
+    },
+    "connectors": [
+      {
+        "number": 0,
+        "id": "connector0pin",
+        "cx": 22.965,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector0pin",
+          "cx": 22.965,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 1,
+        "id": "connector1pin",
+        "cx": 30.166,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector1pin",
+          "cx": 30.166,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 2,
+        "id": "connector2pin",
+        "cx": 37.365,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector2pin",
+          "cx": 37.365,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 3,
+        "id": "connector3pin",
+        "cx": 44.565,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector3pin",
+          "cx": 44.565,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 4,
+        "id": "connector4pin",
+        "cx": 51.766,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector4pin",
+          "cx": 51.766,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 5,
+        "id": "connector5pin",
+        "cx": 58.965,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector5pin",
+          "cx": 58.965,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 6,
+        "id": "connector6pin",
+        "cx": 66.166,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector6pin",
+          "cx": 66.166,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 7,
+        "id": "connector7pin",
+        "cx": 73.365,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector7pin",
+          "cx": 73.365,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 8,
+        "id": "connector8pin",
+        "cx": 80.565,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector8pin",
+          "cx": 80.565,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 9,
+        "id": "connector9pin",
+        "cx": 87.765,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector9pin",
+          "cx": 87.765,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 10,
+        "id": "connector10pin",
+        "cx": 94.965,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector10pin",
+          "cx": 94.965,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 11,
+        "id": "connector11pin",
+        "cx": 102.166,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector11pin",
+          "cx": 102.166,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 12,
+        "id": "connector12pin",
+        "cx": 109.365,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector12pin",
+          "cx": 109.365,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 13,
+        "id": "connector13pin",
+        "cx": 116.565,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector13pin",
+          "cx": 116.565,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 14,
+        "id": "connector14pin",
+        "cx": 123.766,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector14pin",
+          "cx": 123.766,
+          "cy": 7.375
+        },
+        "terminal": null
+      },
+      {
+        "number": 15,
+        "id": "connector15pin",
+        "cx": 130.965,
+        "cy": 7.375,
+        "name": null,
+        "pin": {
+          "id": "connector15pin",
+          "cx": 130.965,
+          "cy": 7.375
+        },
+        "terminal": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+# Источники
+
+- Arduino UNO R3: официальная документация Arduino (docs.arduino.cc/hardware/uno-rev3).
+- SN74HC595N: datasheet Texas Instruments SCLS041J, https://www.ti.com/lit/ds/scls041j/scls041j.pdf. Рабочие условия выходов: ±6 мА при 5 В (V_OL ≤ 0.33 В при 6 мА, 4.5 В). Абсолютные максимумы: ±35 мА на выход, ±70 мА через VCC/GND. I_CC max 160 мкА, θ_JA (PDIP-16, N) 67 °C/Вт, T_J max 150 °C.
+- ATmega328P: datasheet DS40002061B. Абсолютные максимумы: 40 мА на I/O, 200 мА через VCC/GND. Рабочие DC-характеристики при 20 мА.
+- ~~SN74HC138N~~ (архив, в текущей схеме не используется): datasheet Texas Instruments SCLS107G, https://www.ti.com/lit/ds/symlink/sn74hc138.pdf. Рабочие условия: V_CC 2–6 В; I_O ±25 мА (абсолютный максимум), ток через VCC/GND ±50 мА; V_OL ≤ 0.33 В при I_OL = 4 мА, V_CC = 4.5 В; I_CC max 80 мкА при 6 В; θ_JA (PDIP-16) 54.8 °C/Вт.
+- LED-матрица 1588BS: 8×8, Common Anode (строки — аноды, столбцы — катоды). Распиновка подтверждена PDF-документом; физически мультиметром не проверена. CHANGLI 1588 series datasheet (https://www.hestore.eu/en/prod_getfile.php?id=15694): High-Red 1588ΔS — Vf typ 1.8 В, max 2.3 В при If = 20 мА; минимум Vf не нормирован, абсолютный максимум If в документе не указан.
+- DHT11: datasheet DHT11 (40-битный протокол, pull-up 10 кОм).
+- LCD1602A + I2C (PCF8574): стандартная 4-битная инициализация.
+- Фоторезистор 5516: делитель напряжения с резистором 10 кОм.
+- SW-520D: двухконтактный переключатель наклона, режим INPUT_PULLUP.
+- Зуммер: тип не подтверждён (пассивный/активный, пьезо/магнитный). Подключён через резистор 220 Ом (D11 → 220 Ом → «+»), что ограничивает ток D11 до ≈23.9 мА даже при замыкании; тип и ток всё равно нужно измерить, при магнитном зуммере — NPN-ключ.
+- Графические ресурсы Fritzing: Arduino UNO R3, breadboard, 74HC595, LED matrix, LCD 16×2, LDR, microphone, buzzer из репозитория fritzing/fritzing-parts (develop), лицензия CC BY-SA 3.0 (по информации проекта Fritzing). Источник: https://github.com/fritzing/fritzing-parts
+- Arduino UNO R3 (Fritzing part): `core/arduino_Uno_Rev3(fix).fzp` (автор althaus) и `svg/core/breadboard/arduino_Uno_Rev3_breadboard.svg` из fritzing/fritzing-parts. Локальные копии: `public/fritzing/arduino_uno.fzp` и `public/fritzing/arduino_uno.svg`.
+- ~~BC327 PNP~~ и ~~самодельный SVG транзистора~~ (архив, в текущей схеме не используются): onsemi, TO-92, datasheet Rev. 2 (Jan 2024) https://www.onsemi.com/pdf/datasheet/bc327-d.pdf. Pinout (плоская сторона к наблюдателю): 1=C, 2=B, 3=E. Параметры: V_CEO=−45 В, I_C=−800 мА, P_D=625 мВт.
+- LED-матрица 1588BS: pinout полностью подтверждён PDF-документом (строка HIGH = вкл, столбец LOW = вкл → Common Anode). Электрические рейтинги (Vf, If) в документе отсутствуют.
+- Распиновка 1588BS (документированный кандидат): WhiteAT guide (https://docs.whiteat.com/...) и PDF datasheet (cdck-file-uploads...). Common Anode: строки — аноды, столбцы — катоды. Соответствие ножек: 1→Row4, 2→Row6, 3→Column1, 4→Column2, 5→Row7, 6→Column4, 7→Row5, 8→Row2, 9→Row0, 10→Column3, 11→Column5, 12→Row3, 13→Column0, 14→Row1, 15→Column6, 16→Column7.
+- Breadboard (Fritzing part): `core/breadboard.fzp` и `svg/core/breadboard/breadboard.svg` из fritzing/fritzing-parts. Локальные копии: `public/fritzing/breadboard.fzp` и `public/fritzing/breadboard.svg`. FZP содержит 840 коннекторов и определяет принадлежность гнёзд к шинам; SVG содержит 840 групп `#sockets > g` с точными центрами окружностей.
+- Альтернативный 830-точечный вариант: `core/breadboard2.fzp` и `svg/core/breadboard/breadboard2.svg` (830 гнёзд: 630 + 200). Имеет зеркальную вертикальную ориентацию и другие идентификаторы гнёзд (`pin1A` … `pin63J`, `pin3W` …). В проект не импортирован.

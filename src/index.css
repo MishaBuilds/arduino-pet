@@ -1,0 +1,145 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #f5f5f5;
+  --surface: #ffffff;
+  --surface-alt: #fafafa;
+  --border: #ddd;
+  --border-hover: #ccc;
+  --text: #213547;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --accent: #213547;
+  --accent-hover: #162639;
+  --success-bg: #ecfdf5;
+  --success-border: #10b981;
+  --success-text: #166534;
+  --warn-bg: #fef3c7;
+  --warn-border: #f59e0b;
+  --warn-text: #78350f;
+  --error-bg: #fef2f2;
+  --error-border: #dc2626;
+  --error-text: #b91c1c;
+  --canvas-bg: #f5f5f5;
+  --svg-text: #111;
+  --svg-subtext: #334155;
+  --button-bg: #fff;
+  --button-border: #ccc;
+  --button-text: #213547;
+  --button-hover: #eef2f7;
+  --focus-ring: #213547;
+  --guide-bg: #fff;
+  --bom-bg: #fff;
+  --firmware-bg: #fff;
+  --meta-card-bg: #fafafa;
+  --sim-section-bg: #fff;
+  --sim-state-bg: #eef2f7;
+  --sim-log-bg: #0f172a;
+  --sim-log-text: #a7f3d0;
+  --code-bg: #0f172a;
+  --code-text: #e2e8f0;
+  --face-grid-bg: #17171b;
+  --face-cell-bg: #0b0c10;
+  --face-cell-border: #444;
+  --face-row-count: #64748b;
+  --progress-bg: #e2e8f0;
+  --hardware-cell-bg: #fff;
+  --hardware-cell-border: #ccc;
+  --hardware-cell-color: #334155;
+  --hc-selected-bg: #213547;
+  --webserial-panel-bg: #f8fafc;
+  --webserial-console-bg: #0b0c10;
+  --webserial-line-color: #a7f3d0;
+  --gnd-wire-light: #cbd5e1;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --border: #334155;
+  --border-hover: #475569;
+  --text: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --accent: #f8fafc;
+  --accent-hover: #e2e8f0;
+  --success-bg: #064e3b;
+  --success-border: #10b981;
+  --success-text: #34d399;
+  --warn-bg: #451a03;
+  --warn-border: #f59e0b;
+  --warn-text: #fcd34d;
+  --error-bg: #450a0a;
+  --error-border: #dc2626;
+  --error-text: #fca5a5;
+  --canvas-bg: #0f172a;
+  --svg-text: #f8fafc;
+  --svg-subtext: #cbd5e1;
+  --button-bg: #1e293b;
+  --button-border: #475569;
+  --button-text: #f8fafc;
+  --button-hover: #334155;
+  --focus-ring: #cbd5e1;
+  --guide-bg: #1e293b;
+  --bom-bg: #1e293b;
+  --firmware-bg: #1e293b;
+  --meta-card-bg: #334155;
+  --sim-section-bg: #1e293b;
+  --sim-state-bg: #334155;
+  --sim-log-bg: #020617;
+  --sim-log-text: #a7f3d0;
+  --code-bg: #020617;
+  --code-text: #cbd5e1;
+  --face-grid-bg: #020617;
+  --face-cell-bg: #0f172a;
+  --face-cell-border: #334155;
+  --face-row-count: #94a3b8;
+  --progress-bg: #334155;
+  --hardware-cell-bg: #1e293b;
+  --hardware-cell-border: #475569;
+  --hardware-cell-color: #cbd5e1;
+  --hc-selected-bg: #cbd5e1;
+  --webserial-panel-bg: #0f172a;
+  --webserial-console-bg: #020617;
+  --webserial-line-color: #a7f3d0;
+  --gnd-wire-light: #cbd5e1;
+}
+
+html {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.25;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
