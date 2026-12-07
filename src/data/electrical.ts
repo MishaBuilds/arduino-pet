@@ -201,7 +201,7 @@ export const components: ComponentDef[] = [
     id: 'mic', name: 'Микрофонный датчик', short: 'MIC', x: 560, y: 580, w: 90, h: 40,
     pins: [
       { id: 'VCC', label: 'VCC', x: 560, y: 590 }, { id: 'GND', label: 'GND', x: 560, y: 608 },
-      { id: 'AOUT', label: 'AOUT', x: 650, y: 594 },
+      { id: 'AOUT', label: 'AOUT', x: 650, y: 594 }, { id: 'DO', label: 'DO', x: 650, y: 608 },
     ],
   },
   {
@@ -699,6 +699,7 @@ export const connections: Connection[] = [
   { id: 'MIC_VCC', from: { component: 'mic', pin: 'VCC' }, to: { component: 'breadboard', pin: 'Y40' }, color: WIRE_COLORS.power5v, purpose: 'Питание микрофонного датчика — нижн. + (y40)' },
   { id: 'MIC_GND', from: { component: 'mic', pin: 'GND' }, to: { component: 'breadboard', pin: 'Z41' }, color: WIRE_COLORS.ground, purpose: 'Земля микрофонного датчика — нижн. − (z41)' },
   { id: 'MIC_AOUT', from: { component: 'mic', pin: 'AOUT' }, to: { component: 'arduino', pin: 'A1' }, color: WIRE_COLORS.mic, purpose: 'Аналоговый сигнал звука' },
+  { id: 'MIC_DO', from: { component: 'mic', pin: 'DO' }, to: { component: 'arduino', pin: 'D4' }, color: WIRE_COLORS.mic, purpose: 'Цифровой сигнал звука (DO), контакт e27 → D4' },
 
   // Tilt (bare switch on the board)
   { id: 'TILT_D13', from: { component: 'tilt', pin: 'P1' }, to: { component: 'arduino', pin: 'D13' }, color: WIRE_COLORS.tilt, purpose: 'Сигнал наклона (INPUT_PULLUP), контакт e27 → D13' },
@@ -948,6 +949,7 @@ function buildWireRoutes() {
   arduinoTo('D13', busY(5), 0, pinCoord('tilt', 'P1'), 'TILT_D13', 'sensor', true);
   arduinoTo('A0', busY(6), 340, pinCoord('ldr', 'B'), 'LDR_A0', 'sensor', true);
   arduinoTo('A1', busY(8), 352, pinCoord('mic', 'AOUT'), 'MIC_AOUT', 'sensor', true);
+  arduinoTo('D4', busY(11), 368, pinCoord('mic', 'DO'), 'MIC_DO', 'sensor', true);
   arduinoTo('A4', busY(9), 358, pinCoord('lcd', 'SDA'), 'LCD_SDA', 'i2c', true);
   arduinoTo('A5', busY(10), 364, pinCoord('lcd', 'SCL'), 'LCD_SCL', 'i2c', true);
 
@@ -1056,9 +1058,9 @@ export const assemblySteps: AssemblyStep[] = [
   {
     id: 'step5', title: 'LDR и микрофон',
     components: ['ldr', 'r10k_ldr', 'mic'],
-    connectionIds: ['LDR_VCC', 'LDR_A0', 'LDR_R10K', 'LDR_GND', 'MIC_VCC', 'MIC_GND', 'MIC_AOUT'],
-    explanation: 'LDR воткните в колонку 23 через канавку (ноги e23/f23), резистор 10 кОм — горизонтально по ряду h: h23/h25: верхняя шина + (w23) → LDR → узел f23..j23 → A0 и 10 кОм (h23) → верхняя шина − (x25, та же колонка 25). Микрофонный модуль оставьте рядом с платой: VCC → нижн. + (y40), GND → нижн. − (z41), AOUT → A1.',
-    check: 'A0 реагирует на свет, A1 — на звук.',
+    connectionIds: ['LDR_VCC', 'LDR_A0', 'LDR_R10K', 'LDR_GND', 'MIC_VCC', 'MIC_GND', 'MIC_AOUT', 'MIC_DO'],
+    explanation: 'LDR воткните в колонку 23 через канавку (ноги e23/f23), резистор 10 кОм — горизонтально по ряду h: h23/h25: верхняя шина + (w23) → LDR → узел f23..j23 → A0 и 10 кОм (h23) → верхняя шина − (x25, та же колонка 25). Микрофонный модуль оставьте рядом с платой: VCC → нижн. + (y40), GND → нижн. − (z41), AOUT → A1, DO → D4.',
+    check: 'A0 реагирует на свет, A1 — на звук, D4 — на цифровой сигнал DO.',
   },
   {
     id: 'step6', title: 'SW-520D и DHT11',

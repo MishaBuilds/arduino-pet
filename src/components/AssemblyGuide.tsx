@@ -58,7 +58,7 @@ const EN_STEP_EXPLANATION: Record<string, string> = {
   step2: 'Connect Arduino 5 V to the lower red rail (bot+, hole y3) and GND to the lower blue rail (bot−, z3). All four breadboard rails are now powered.',
   step3: 'Insert SN74HC595N across the central gap (pins in e4..e11 and f4..f11). Power with short jumpers to the rails: VCC → upper + (w4), MR → upper + (w10), OE → upper − (x7), GND → lower − (z11). Data and clock from D8/D9/D10.',
   step4: 'Insert 8 × 1 kΩ resistors vertically across the gap in columns 13..20 (top leg in row e, bottom leg in row f). Wires from Q0–Q7 go into the upper groups of these columns (a..e); wires to cathodes C1–C8 leave from the lower groups (f..j) in parallel tracks to M1. Rows R1–R8 connect directly to D2–D7, A2, A3. On the schematic M1 is shown on the right; in practice it can be plugged into the free right columns of the breadboard.',
-  step5: 'Insert LDR into column 23 across the gap (legs e23/f23), 10 kΩ resistor horizontally in row h: h23/h25: upper rail + (w23) → LDR → node f23..j23 → A0 and 10 kΩ (h23) → upper rail − (x25, same column 25). Leave the microphone module next to the board: VCC → lower + (y40), GND → lower − (z41), AOUT → A1.',
+  step5: 'Insert LDR into column 23 across the gap (legs e23/f23), 10 kΩ resistor horizontally in row h: h23/h25: upper rail + (w23) → LDR → node f23..j23 → A0 and 10 kΩ (h23) → upper rail − (x25, same column 25). Leave the microphone module next to the board: VCC → lower + (y40), GND → lower − (z41), AOUT → A1, DO → D4.',
   step6: 'Insert SW-520D into e27/f28: contact e27 → D13, contact f28 → lower − (z28). Insert DHT11 in a straight line in the lower half of columns 34..36 (pins f34, f35, f36): VCC (f34) → upper + (w34), DATA (f35) → D12 and via 10 kΩ pull-up (h35 — same strip f35..j35, h37 → upper + w37), GND (f36) → upper − (x36).',
   step7: 'Leave the LCD to the right of the breadboard: VCC → lower + (y45), GND → lower − (z46), SDA → A4, SCL → A5.',
   step8: 'Insert the 220 Ω resistor across the gap in column 30 (e30/f30), the buzzer in h30/e33: D11 → e30, node f30..j30 (f30→h30) → buzzer "+", buzzer "−" (e33) → upper − (x33, same column 33) with a short jumper.',
@@ -70,7 +70,7 @@ const EN_STEP_CHECK: Record<string, string> = {
   step2: 'Red wire — 5 V (y3), black — GND (z3).',
   step3: 'All seven register connections completed.',
   step4: '8 columns via 1 kΩ (e13..e20 → f13..f20) and 8 rows connected directly to D2–D7/A2/A3.',
-  step5: 'A0 reacts to light, A1 — to sound.',
+  step5: 'A0 reacts to light, A1 — to sound, D4 — to digital DO signal.',
   step6: 'On tilt, D13 closes to GND; DHT11 DATA pulled up to 5 V.',
   step7: 'I2C address is usually 0x27 or 0x3F.',
   step8: '220 Ω resistor is in series with the buzzer.',
@@ -150,6 +150,7 @@ const EN_CONN_PURPOSE: Record<string, string> = {
   BZ_D11_R220: 'Buzzer signal via current-limiting resistor (e30)',
   BZ_R220_PLUS: 'Second lead of 220 Ω resistor → buzzer "+" (node f30..j30, h30)',
   BZ_MINUS: 'Buzzer ground — upper − (x33)',
+  MIC_DO: 'Microphone digital output DO → Arduino D4',
 };
 
 const endpointLabel = (componentId: string, pinId: string, lang: Lang) => {

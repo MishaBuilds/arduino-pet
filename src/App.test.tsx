@@ -466,7 +466,7 @@ describe('App UI (jsdom)', () => {
 
     fireEvent.click(stepStripButton(4)); // step 5: LDR + microphone module
     const step5 = [...container.querySelectorAll('ol.conns .conn-jumper')];
-    expect(step5.filter((badge) => badge.textContent === 'папа-мама')).toHaveLength(3);
+    expect(step5.filter((badge) => badge.textContent === 'папа-мама')).toHaveLength(4);
 
     fireEvent.click(stepStripButton(6)); // step 7: LCD module, all four wires
     const step7 = [...container.querySelectorAll('ol.conns .conn-jumper')];
