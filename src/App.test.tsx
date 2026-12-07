@@ -627,15 +627,14 @@ describe('App UI (jsdom)', () => {
     expect(localStorage.getItem('arduino-pet-theme-v1')).toBe('light');
   });
 
-  it('settings: switching language to English translates tabs and schematic controls', () => {
+  it('language toggle switches between Russian and English', () => {
     localStorage.clear();
     localStorage.setItem('arduino-pet-lang-v1', 'ru');
     render(<App />);
     expect(screen.getByRole('button', { name: 'Схема и сборка' })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe('ru');
 
-    fireEvent.click(screen.getByRole('button', { name: /⚙ Настройки/ }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'English' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
     expect(document.documentElement.lang).toBe('en');
     expect(localStorage.getItem('arduino-pet-lang-v1')).toBe('en');
 
@@ -651,8 +650,7 @@ describe('App UI (jsdom)', () => {
     localStorage.clear();
     localStorage.setItem('arduino-pet-lang-v1', 'ru');
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /⚙ Настройки/ }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'English' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
     fireEvent.click(screen.getByRole('button', { name: 'Schematic & Build' }));
     fireEvent.click(screen.getByRole('button', { name: '1' }));
 
@@ -667,8 +665,7 @@ describe('App UI (jsdom)', () => {
     localStorage.clear();
     localStorage.setItem('arduino-pet-lang-v1', 'ru');
     render(<App />);
-    fireEvent.click(screen.getByRole('button', { name: /⚙ Настройки/ }));
-    fireEvent.click(screen.getByRole('menuitemradio', { name: 'English' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
     fireEvent.click(screen.getByRole('button', { name: 'BOM & Power' }));
 
     expect(screen.getByRole('button', { name: 'BOM & Power' })).toBeInTheDocument();

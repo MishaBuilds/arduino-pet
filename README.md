@@ -1,177 +1,120 @@
-# Arduino Pet — Маленький электронный питомец
+# Arduino Pet — A Small Electronic Pet
 
-Локальный сайт-инструкция по сборке устройства на Arduino UNO R3.
+A local build guide website for a device based on the Arduino UNO R3.
 
-Сайт имеет четыре вкладки:
+The site has four tabs:
 
-- **«Схема и сборка»** — интерактивная SVG-схема (зум колесом/кнопками, панорамирование,
-  `-fit-`, кнопка «точки» для debug-слоя с реальными отверстиями макетной платы) и панель
-  из 9 шагов сборки: при выборе шага на схеме подсвечиваются его компоненты и провода.
-  Параллельные пучки проводов (8 строк и 8 столбцов матрицы) разведены отдельными дорожками;
-  при наведении/клике по соединению в списке шагов или по проводу на схеме подсвечивается
-  ровно один провод (ореол, конечные пины, подпись трассы), остальные приглушаются.
-  Чекбоксы в списке соединений, кнопки «Отметить шаг» / «Снять шаг» и общий прогресс
-  «Собрано: X / 48» сохраняют прогресс сборки в `localStorage`.
-- **«BOM и питание»** — предупреждение безопасности, список компонентов (BOM по
-  `docs/BOM.md`), интерактивный бюджет питания 5 В по 4 сценариям (`idle` / `normal` /
-  `row8` / `matrix64`), автоматический аудит драйвера матрицы (`auditMatrixDriver`),
-  интерактивный тестер распиновки 1588BS (кликабельная матрица 8×8, физические выводы
-  1..16, 3 сценария результата) и памятка пайки I2C-платки к LCD1602A.
-- **«Прошивка»** — просмотр `firmware/ArduinoPet/ArduinoPet.ino` с нумерацией строк,
-  таблица пинов, кнопка «Копировать код» и встроенный USB Web Serial терминал для
-  работы с живой Arduino UNO (подключение на 9600 бод, быстрые кнопки команд
-  CALM/SHY/CHEERFUL/GRUMPY/Mute/Диагностика, моноширинная консоль вывода).
-- **«Симулятор»** — виртуальное устройство: 8×8 матрица (кадры `FACE_*` парсятся прямо
-  из `.ino`), LCD 16×2 с теми же строками, что в прошивке, управление светом, микрофоном,
-  наклоном и DHT11, команды характера/Mute/диагностики и мини-лог Serial Monitor.
-  Мелодии зуммера воспроизводятся через Web Audio API (ленивая инициализация по клику).
-  Вкладка содержит переключатель «Симулятор питомца» | «Редактор лиц 8×8»: кликабельная
-  сетка 8×8, загрузка готовых лиц из прошивки, контроль безопасного тока в реальном
-  времени (счётчик диодов на строке `n / 6`, лимит `MATRIX_FACE_MAX_LEDS = 28`),
-  генератор C++ кода лица и кнопка «Примерить на питомце».
+- **Schematic & Build** — interactive SVG schematic (wheel/button zoom, pan, `-fit-`, "Dots" debug layer with real breadboard holes) and a 9-step assembly panel: selecting a step highlights its components and wires on the schematic. Parallel wire bundles (8 matrix rows and 8 columns) are routed on separate tracks; hovering/clicking a connection in the step list or a wire on the schematic highlights exactly one wire (halo, endpoint pins, route label) and dims the rest. Checkboxes in the connection list, "Check step" / "Uncheck step" buttons and the overall "Built: X / 48" progress save assembly progress to `localStorage`.
+- **BOM & Power** — safety warning, component list (BOM from `docs/BOM.md`), interactive 5 V power budget across 4 scenarios (`idle` / `normal` / `row8` / `matrix64`), automatic matrix driver audit (`auditMatrixDriver`), interactive 1588BS pinout tester (clickable 8×8 matrix, physical pins 1..16, 3 result scenarios) and I2C backpack soldering memo for LCD1602A.
+- **Firmware** — view of `firmware/ArduinoPet/ArduinoPet.ino` with line numbers, pin table, "Copy code" button and an embedded USB Web Serial terminal for working with a live Arduino UNO (connect at 9600 baud, quick command buttons CALM/SHY/CHEERFUL/GRUMPY/Mute/Diagnostics, monospace output console).
+- **Simulator** — virtual device: 8×8 matrix (`FACE_*` frames parsed straight from the `.ino`), 16×2 LCD with the same lines as the firmware, light/microphone/tilt/DHT11 control, character/Mute/diagnostics commands and a mini Serial Monitor log. Buzzer melodies are played via Web Audio API (lazy init on click). The tab contains a "Pet Simulator" | "Face Editor 8×8" switch: clickable 8×8 grid, loading ready-made faces from the firmware, real-time safe current control (LED counter per row `n / 6`, limit `MATRIX_FACE_MAX_LEDS = 28`), C++ face code generator and "Try on pet" button.
 
-## Запуск сайта
+## Run the site
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Сборка
+## Build
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Тесты и проверки
+## Tests and checks
 
 ```bash
-npm run test    # 6 тест-файлов, 160 тестов (модельные + UI-тесты src/App.test.tsx на jsdom);
-                # на Node 20 полифилл Map.groupBy для Vitest 5 подключён в src/test-global-setup.ts
+npm run test    # 6 test files, 165 tests (model + UI tests src/App.test.tsx on jsdom);
+                # the Map.groupBy polyfill for Vitest 5 on Node 20 is connected in src/test-global-setup.ts
 npm run lint    # oxlint
 npm run build   # tsc -b + vite build
 ```
 
-## Деплой на GitHub Pages
+## GitHub Pages deployment
 
-1. Создай репозиторий `arduino-pet` на GitHub и привяжи его как `origin`.
-2. Включи Pages: **Settings → Pages → Source: GitHub Actions**.
-3. Воркфлоу `.github/workflows/deploy.yml` собирает и деплоит сайт при каждом `push` в ветку `main`.
-4. Сайт будет доступен по адресу `https://<username>.github.io/arduino-pet/`.
+1. Create the `arduino-pet` repository on GitHub and link it as `origin`.
+2. Enable Pages: **Settings → Pages → Source: GitHub Actions**.
+3. The workflow `.github/workflows/deploy.yml` builds and deploys the site on every `push` to the `main` branch.
+4. The site will be available at `https://<username>.github.io/arduino-pet/`.
 
-Локальная сборка:
+Local build:
 
 ```bash
 npm run build
 npm run preview
 ```
 
-## Геометрия контактов Fritzing
+## Fritzing contact geometry
 
-Координаты контактов извлекаются из локальных `.fzp` и SVG-файлов:
+Contact coordinates are extracted from local `.fzp` and SVG files:
 
 ```bash
 npm run extract:geometry
 ```
 
-- `src/data/connector-geometry.json` — контакты компонентов; для 74HC595 используется
-  `terminal` (электрическая точка), а не контур ножки.
-- `src/data/breadboard-geometry.json` — все отверстия макетной платы, построенные
-  непосредственно по группам `#sockets > g` и окружностям из `breadboard.svg`.
+- `src/data/connector-geometry.json` — component contacts; for 74HC595 the `terminal` (electrical point) is used, not the pin outline.
+- `src/data/breadboard-geometry.json` — all breadboard holes, built directly from `#sockets > g` groups and circles from `breadboard.svg`.
 
-Кнопка «точки» в схеме показывает реальные центры отверстий, подписи строк и колонок,
-центральный разрыв, шины питания, 16 выводов 74HC595 и зелёные кольца совпадения
-ножек с отверстиями.
+The "Dots" button on the schematic shows real hole centers, row and column labels, the central gap, power rails, 16 pins of 74HC595 and green rings of pin-to-hole matches.
 
-### Драйвер строк: прямое управление GPIO
+### Row driver: direct GPIO control
 
-- Восемь анодных строк подключены напрямую к выводам Arduino: D2–D7, A2, A3
-  (`MATRIX_ROW_PINS`). Дешифратор SN74HC138N и транзисторы BC327 из схемы удалены.
-- Столбцы C1–C8 идут от выходов Q0–Q7 SN74HC595N через резисторы 1 кОм.
-- Прошивка держит в каждом слоте не более 6 светодиодов строки, поэтому пиковый ток
-  строкового вывода ≈ 18.7 мА — ниже рекомендуемых 20 мА ATmega328P.
-- Безопасная последовательность `refreshMatrix`: погасить текущую строку (`LOW`) →
-  выбрать следующую → выдать данные в HC595 → включить новую строку (`HIGH`).
-- `auditMatrixDriver` проверяет 8 уникальных строковых выводов, прямую разводку на
-  аноды R1–R8, отсутствие устаревших деталей, резисторы столбцов 1 кОм и 220 Ом
-  последовательно с зуммером.
+- Eight anode rows are connected directly to Arduino pins: D2–D7, A2, A3 (`MATRIX_ROW_PINS`). The SN74HC138N decoder and BC327 transistors have been removed from the schematic.
+- Columns C1–C8 go from Q0–Q7 outputs of SN74HC595N through 1 kΩ resistors.
+- Firmware keeps no more than 6 LEDs per row in each slot, so the peak row pin current is ≈ 18.7 mA — below the recommended 20 mA for ATmega328P.
+- Safe `refreshMatrix` sequence: turn off current row (`LOW`) → select next row → send data to HC595 → turn on new row (`HIGH`).
+- `auditMatrixDriver` checks 8 unique row pins, direct routing to anodes R1–R8, absence of obsolete parts, 1 kΩ column resistors and 220 Ω resistor in series with the buzzer.
 
-### Макетная плата: измеренная модель
+### Breadboard: measured model
 
 - SVG: `public/fritzing/breadboard.svg`, viewBox `0 0 468.238 151.2`.
-- В SVG и FZP фактически **830** гнёзд: 630 в основном поле (10 рядов A–J ×
-  63 колонки) и 200 в шинах питания (4 ряда × 50).
-- Шаг: 7.2 локальных единицы по обеим осям (округление Illustrator до 0.001).
-- Центральный разрыв: между рядами E и F, 21.6 = 3 × 7.2 локальных единицы.
-- Шины: W/X сверху, Y/Z снизу; каждая состоит из двух независимых участков по 25 гнёзд.
-- Полярность шин в SVG не закодирована, поэтому +/− не назначается автоматически.
-- Стандартная 830-точечная плата (63 × 10 + 4 × 50) в репозитории Fritzing
-  представлена отдельным файлом `breadboard2.svg` (830 гнёзд). Он имеет
-  зеркальную по вертикали ориентацию строк (A снизу, J сверху) и шин
-  (W/X снизу, Y/Z сверху), поэтому прямая замена текущего `breadboard.svg`
-  без перепривязки 74HC595N и тестов недопустима. До подтверждения
-  соответствия реальной плате физическая привязка компонентов не выполняется.
-- 74HC595N вставлена поперёк разрыва: вывод 1 — F4, вывод 8 — F11, вывод 9 — E11,
-  вывод 16 — E4. Все 16 выводов проверяются тестами с допуском 0.02 мировых единиц.
+- In SVG and FZP there are actually **830** sockets: 630 in the main field (10 rows A–J × 63 columns) and 200 in power rails (4 rows × 50).
+- Pitch: 7.2 local units on both axes (Illustrator rounding to 0.001).
+- Central gap: between rows E and F, 21.6 = 3 × 7.2 local units.
+- Rails: W/X top, Y/Z bottom; each consists of two independent sections of 25 sockets.
+- Rail polarity is not encoded in SVG, so +/− is not assigned automatically.
+- The standard 830-point board (63 × 10 + 4 × 50) in the Fritzing repository is represented by a separate file `breadboard2.svg` (830 sockets). It has a vertically mirrored row orientation (A at bottom, J at top) and rail orientation (W/X bottom, Y/Z top), so direct replacement of the current `breadboard.svg` without rebinding 74HC595N and tests is not allowed. Physical binding of components is not performed until correspondence with the real board is confirmed.
+- 74HC595N is inserted across the gap: pin 1 — F4, pin 8 — F11, pin 9 — E11, pin 16 — E4. All 16 pins are checked by tests with a tolerance of 0.02 world units.
 
-## Прошивка
+## Firmware
 
-Скетч: `firmware/ArduinoPet/ArduinoPet.ino`
+Sketch: `firmware/ArduinoPet/ArduinoPet.ino`
 
-Драйвер строк матрицы построен на прямом управлении GPIO:
+The matrix row driver is based on direct GPIO control:
 
-- `ROW_PINS[8] = { 2, 3, 4, 5, 6, 7, A2, A3 }` — аноды R1–R8, активный уровень HIGH.
-- `refreshMatrix()` выполняет безопасную последовательность:
+- `ROW_PINS[8] = { 2, 3, 4, 5, 6, 7, A2, A3 }` — anodes R1–R8, active level HIGH.
+- `refreshMatrix()` performs the safe sequence:
   `digitalWrite(ROW_PINS[previousRow], LOW)` → `currentRow = (currentRow + 1) & 7` →
   `shiftOutByte(~currentFace[currentRow])` → `digitalWrite(ROW_PINS[currentRow], HIGH)`.
-- В `setup()` все строки сначала переводятся в LOW, затем в OUTPUT (без ложного включения).
+- In `setup()` all rows are first set to LOW, then to OUTPUT (no false turn-on).
 
-Мультиплексирование матрицы — на Timer1 в режиме CTC (`OCR1A = 499`, 2 мс на строку,
-500 слотов/с, кадр 16 мс / 62.5 Гц) через `ISR(TIMER1_COMPA_vect)`; поэтому матрица не
-конфликтует с `tone()` зуммера (Timer2). Дополнительно:
+Matrix multiplexing runs on Timer1 in CTC mode (`OCR1A = 499`, 2 ms per row, 500 slots/s, 16 ms / 62.5 Hz frame) via `ISR(TIMER1_COMPA_vect)`; therefore the matrix does not conflict with the `tone()` buzzer (Timer2). Additionally:
 
-- чтение DHT11 защищено таймаутом по 40 битам; после 3 ошибок подряд датчик считается
-  недоступным (`hasTemp = false`);
-- LCD показывает температуру и влажность DHT11 (`24C 45% CALM`), статус тихого режима —
-  `[M]` во второй строке;
-- анимации лиц без `delay()`: моргание (`FACE_BLINK`, ~160 мс раз в 4 с), кадры сна
-  (`FACE_SLEEP` / `FACE_SLEEP_ALT`, 1 с) и радости (`FACE_HAPPY` / `FACE_HAPPY_ALT`, 300 мс);
-  пробуждение после темноты идёт через `SURPRISE` и возвращается в `NORMAL`;
-- зуммер играет неблокирующие мелодии (секвенсор на `millis()`), включая приветствие в `setup()`;
-- характер (CALM/SHY/CHEERFUL/GRUMPY) выбирается командами '1'..'4' в Serial Monitor и
-  сохраняется в EEPROM (адрес 2 после сигнатуры 'A','P');
-- 'm'/'M' — тихий режим Mute (EEPROM, адрес 3); 'd'/'D' — диагностика датчиков в Serial
-  (LDR, микрофон, наклон, DHT11, адрес LCD, характер и состояние);
-- детектор звука — по размаху `micMax − micMin` за окно 50 мс;
-- `SLEEP` исправлен: не затирает активные окна ANGRY/SCARED (приоритет
-  ANGRY > SCARED > SLEEP > HAPPY);
-- `Wire.setWireTimeout(25000, true)` — защита I2C от зависания шины LCD.
+- DHT11 reading is protected by a 40-bit timeout; after 3 consecutive errors the sensor is considered unavailable (`hasTemp = false`);
+- LCD shows DHT11 temperature and humidity (`24C 45% CALM`), quiet mode status — `[M]` in the second line;
+- Face animations without `delay()`: blinking (`FACE_BLINK`, ~160 ms every 4 s), sleep frames (`FACE_SLEEP` / `FACE_SLEEP_ALT`, 1 s) and joy (`FACE_HAPPY` / `FACE_HAPPY_ALT`, 300 ms); waking up from darkness goes through `SURPRISE` and returns to `NORMAL`;
+- Buzzer plays non-blocking melodies (sequencer on `millis()`), including a welcome in `setup()`;
+- Character (CALM/SHY/CHEERFUL/GRUMPY) is chosen by commands '1'..'4' in Serial Monitor and saved to EEPROM (address 2 after signature 'A','P');
+- 'm'/'M' — quiet Mute mode (EEPROM, address 3); 'd'/'D' — sensor diagnostics in Serial (LDR, microphone, tilt, DHT11, LCD address, character and state);
+- Sound detector — by `micMax − micMin` swing over a 50 ms window;
+- `SLEEP` fixed: does not overwrite active ANGRY/SCARED windows (priority ANGRY > SCARED > SLEEP > HAPPY);
+- `Wire.setWireTimeout(25000, true)` — I2C protection against LCD bus hang.
 
-Компиляция (если установлен arduino-cli, без заливки на плату):
+Compilation (if arduino-cli is installed, without uploading to the board):
 
 ```bash
 arduino-cli compile --fqbn arduino:avr:uno firmware/ArduinoPet
 ```
 
-## Ограничения
+## Limitations
 
-- **До физических измерений подавать питание на матрицу нельзя** (см. §6
-  `docs/ELECTRICAL_SAFETY_AUDIT.md`): нужны диодный тест распиновки 1588BS, измерение Vf и тока
-  строки, токов LCD/микрофона/зуммера и платы UNO, подтверждение типа зуммера.
-- Схема **не готова к сборке**: физическая сборка, подача питания на матрицу и проверка на реальном
-  устройстве не выполнялись; оставшиеся риски — неизмеренные токи периферии и параметры матрицы (см. `docs/`).
-- Полярность шин питания не определена по SVG: назначение +5 V / GND остаётся проектным решением и должно быть
-  проверено на реальной плате.
-- I2C-адрес LCD может быть 0x27 или 0x3F — измените в скетче при необходимости.
-- Микрофонный модуль должен иметь аналоговый выход AOUT.
-- SW-520D рассмотрен как двухконтактный переключатель с внутренней подтяжкой.
-- Зуммер подключён через резистор 220 Ом (D11 → 220 Ом → «+» зуммера → GND); ток D11
-  ограничен ≈ 23.9 мА даже при замыкании. Тип и ток зуммера всё равно нужно измерить;
-  при магнитном зуммере — добавить NPN-ключ.
-- Ток строки при полностью зажжённой строке: пик **27.6 мА** (8 × 3.45 мА; до **29.05 мА**
-  при допуске резисторов столбцов −5 %). В штатных лицах прошивка зажигает не более
-  6 LED в строке — пик строкового вывода **18.72 мА** (худший 19.71 мА), ниже рекомендуемых
-  20 мА. Резисторы столбцов 1 кОм (лучше 1 % или измеренные). Vf 1.8 В — типовое значение,
-  минимум не нормирован; при Vf = 0 ток 6-LED строки ограничен 33.16 мА, что ниже
-  абсолютного максимума 40 мА. Vf и ток строки всё равно нужно измерить до подачи питания.
+- **Do not power the matrix before physical measurements** (see §6 `docs/ELECTRICAL_SAFETY_AUDIT.md`): a diode test of the 1588BS pinout, Vf and row current measurement, LCD/microphone/buzzer and UNO board current measurements, and buzzer type confirmation are required.
+- The schematic is **not ready for assembly**: physical assembly, powering the matrix and testing on a real device have not been performed; remaining risks — unmeasured peripheral currents and matrix parameters (see `docs/`).
+- Power rail polarity is not determined from SVG: assignment of +5 V / GND remains a design decision and must be verified on the real board.
+- LCD I2C address may be 0x27 or 0x3F — change it in the sketch if needed.
+- The microphone module must have an analog output AOUT.
+- SW-520D is considered a two-contact switch with internal pull-up.
+- Buzzer is connected through a 220 Ω resistor (D11 → 220 Ω → buzzer "+" → GND); D11 current is limited to ≈ 23.9 mA even on short circuit. Buzzer type and current still need to be measured; with a magnetic buzzer — add an NPN switch.
+- Row current with a fully lit row: peak **27.6 mA** (8 × 3.45 mA; up to **29.05 mA** with −5% column resistor tolerance). In standard faces the firmware lights no more than 6 LEDs per row — row pin peak **18.72 mA** (worst 19.71 mA), below the recommended 20 mA. Column resistors 1 kΩ (preferably 1% or measured). Vf 1.8 V is a typical value, not specified minimum; at Vf = 0 the 6-LED row current is limited to 33.16 mA, below the absolute maximum of 40 mA. Vf and row current still need to be measured before powering on.

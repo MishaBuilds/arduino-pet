@@ -677,7 +677,7 @@ export function Schematic({
                 fontSize={3.6}
                 fill="#991b1b"
               >
-                центральный разрыв: {gap.localHeight} local / {gap.worldHeight.toFixed(2)} world
+                {lang === 'en' ? `central gap: ${gap.localHeight} local / ${gap.worldHeight.toFixed(2)} world` : `центральный разрыв: ${gap.localHeight} local / ${gap.worldHeight.toFixed(2)} world`}
               </text>
 
               {/* Row labels */}

@@ -306,7 +306,7 @@ export function AssemblyGuide({
                     checked={checked}
                     onChange={() => toggleChecked(cid)}
                     onClick={(event) => event.stopPropagation()}
-                    aria-label={`Отметить: ${endpointLabel(c.from.component, c.from.pin, lang)} → ${endpointLabel(c.to.component, c.to.pin, lang)}`}
+                    aria-label={`${lang === 'en' ? 'Toggle:' : 'Отметить:'} ${endpointLabel(c.from.component, c.from.pin, lang)} → ${endpointLabel(c.to.component, c.to.pin, lang)}`}
                   />
                   <span className="dot" style={{ background: c.color }} />
                   <span className="conn-body">

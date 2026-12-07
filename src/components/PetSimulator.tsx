@@ -477,7 +477,7 @@ export function PetSimulator() {
           <span>{t('stateLight')} {state.ldr}</span>
           <span>{state.isDark ? t('stateDark') : t('stateBright')}</span>
           <span>{t('stateDHT')} {state.dhtFail ? t('stateFail') : t('stateOk')}</span>
-          <span>{state.muted ? 'Mute ON' : 'Mute OFF'}</span>
+          <span>{state.muted ? (lang === 'en' ? 'Mute ON' : 'Mute ВКЛ') : (lang === 'en' ? 'Mute OFF' : 'Mute ВЫКЛ')}</span>
         </div>
       </div>
 

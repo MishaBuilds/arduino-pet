@@ -43,11 +43,20 @@ const EN_COMPONENT_NAME: Record<string, string> = {
   buzzer: 'Buzzer (passive)',
 };
 
+const RESISTOR_LABEL: Record<string, string> = {
+  '1 кОм': '1 kΩ',
+  '10 кОм': '10 kΩ',
+  '220 Ом': '220 Ω',
+};
+
+const resistorLabel = (nominal: string, lang: Lang) => (lang === 'en' ? (RESISTOR_LABEL[nominal] ?? nominal) : nominal);
+
 const mainModuleIds = ['breadboard', 'hc595', 'matrix', 'lcd', 'dht', 'ldr', 'mic', 'tilt', 'buzzer'];
 
 export function BomAndSafety() {
   const { lang } = useI18n();
   const t = (key: string) => tBom(lang, key);
+  const maUnit = lang === 'en' ? ' mA' : ' мА';
   const [scenario, setScenario] = useState<PowerScenario>('normal');
   const budget = useMemo(() => computePowerBudget(scenario), [scenario]);
   const auditIssues = useMemo(() => auditMatrixDriver(connections, MATRIX_1588BS_PINOUT), []);
@@ -111,9 +120,9 @@ export function BomAndSafety() {
           <tr><th>{t('nominal')}</th><th>{t('qty')}</th><th>{t('note')}</th></tr>
         </thead>
         <tbody>
-          <tr><td>1 кОм</td><td>{col1kCount}</td><td>{t('resistor1kNote')}</td></tr>
-          <tr><td>{BUZZER_RESISTOR_LABEL}</td><td>{buzzer220Count}</td><td>{t('resistor220Note')}</td></tr>
-          <tr><td>10 кОм</td><td>{pull10kCount}</td><td>{t('resistor10kNote')}</td></tr>
+          <tr><td>{resistorLabel('1 кОм', lang)}</td><td>{col1kCount}</td><td>{t('resistor1kNote')}</td></tr>
+          <tr><td>{resistorLabel(BUZZER_RESISTOR_LABEL, lang)}</td><td>{buzzer220Count}</td><td>{t('resistor220Note')}</td></tr>
+          <tr><td>{resistorLabel('10 кОм', lang)}</td><td>{pull10kCount}</td><td>{t('resistor10kNote')}</td></tr>
         </tbody>
       </table>
       <p>{t('recCaps')}</p>
@@ -147,9 +156,9 @@ export function BomAndSafety() {
         </tbody>
       </table>
       <div className="budget-totals">
-        <span>{t('known')} {budget.knownMa.toFixed(2)}{lang === 'en' ? ' mA' : ' мА'}</span>
-        <span>{t('calculated')} {budget.calculatedMa.toFixed(2)}{lang === 'en' ? ' mA' : ' мА'}</span>
-        <span>{t('totalLower')} {budget.totalKnownMa.toFixed(2)}{lang === 'en' ? ' mA' : ' мА'}</span>
+        <span>{t('known')} {budget.knownMa.toFixed(2)}{maUnit}</span>
+        <span>{t('calculated')} {budget.calculatedMa.toFixed(2)}{maUnit}</span>
+        <span>{t('totalLower')} {budget.totalKnownMa.toFixed(2)}{maUnit}</span>
       </div>
       <div className="unknown-note">
         {t('unknown').replace('{count}', String(budget.unknownIds.length)).replace('{labels}', unknownLabels.join('; '))}

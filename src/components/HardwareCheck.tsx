@@ -130,7 +130,7 @@ export function HardwareCheck() {
 
       <h3>{t('solderTitle')}</h3>
       <div className="hc-soldering">
-        <div className="hc-solder-scheme" aria-label="Мини-схема подключения I2C к LCD1602A">
+        <div className="hc-solder-scheme" aria-label={lang === 'en' ? 'I2C-to-LCD1602A wiring mini-scheme' : 'Мини-схема подключения I2C к LCD1602A'}>
           <div className="hc-lcd">LCD1602A<br/><span className="hc-back">{lang === 'en' ? 'back of screen' : 'сзади экрана'}</span></div>
           <div className="hc-arrow">↓ 4 pins out (male-female) ↓</div>
           <div className="hc-i2c">I2C backpack<br/><span className="hc-back">{lang === 'en' ? 'blue contrast screw at back' : 'синий винт контрастности сзади'}</span></div>

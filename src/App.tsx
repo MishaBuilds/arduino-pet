@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Schematic } from './components/Schematic';
 import { AssemblyGuide } from './components/AssemblyGuide';
 import { BomAndSafety } from './components/BomAndSafety';
@@ -55,8 +55,6 @@ export default function App() {
   const [hideFuture, setHideFuture] = useState(false);
   const [hoveredConnectionId, setHoveredConnectionId] = useState<string | null>(null);
   const [selectedConnectionId, setSelectedConnectionId] = useState<string | null>(null);
-  const [settingsOpen, setSettingsOpen] = useState(false);
-
   useEffect(() => {
     try {
       localStorage.setItem(TAB_STORAGE_KEY, tab);
@@ -106,33 +104,9 @@ export default function App() {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
   }, [lang, theme]);
-  const toggleSettings = () => setSettingsOpen((o) => !o);
-  const closeSettings = useCallback(() => setSettingsOpen(false), []);
-
-  const handleKeyDown = useCallback((e: KeyboardEvent) => {
-    if (settingsOpen && e.key === 'Escape') closeSettings();
-  }, [settingsOpen, closeSettings]);
-
-  useEffect(() => {
-    document.addEventListener('keydown', handleKeyDown as EventListener);
-    return () => document.removeEventListener('keydown', handleKeyDown as EventListener);
-  }, [handleKeyDown]);
-
-  const handleClickOutside = useCallback((e: Event) => {
-    const target = e.target as Node | null;
-    const current = e.currentTarget as Node | null;
-    if (settingsOpen && current && !current.contains(target)) closeSettings();
-  }, [settingsOpen, closeSettings]);
-
-  useEffect(() => {
-    if (settingsOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, [settingsOpen, handleClickOutside]);
 
   return (
-    <div className="app-root" onClick={(e) => handleClickOutside(e as unknown as Event)}>
+    <div className="app-root">
       <header className="app-header">
           <span className="brand">{t(lang, 'brand')}</span>
           <nav className="tabs">
@@ -146,41 +120,23 @@ export default function App() {
               </button>
             ))}
           </nav>
-          <button
-            className="theme-toggle"
-            onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-            aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-            title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
-          >
-            {theme === 'light' ? '🌙' : '☀️'}
-          </button>
-          <div className="settings">
-            <button className="settings-btn" onClick={toggleSettings} aria-expanded={settingsOpen}>
-              ⚙ {t(lang, 'settings')}
+          <div className="header-right">
+            <button
+              className="theme-toggle"
+              onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+              aria-label={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+              title={theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme'}
+            >
+              {theme === 'light' ? '🌙' : '☀️'}
             </button>
-            {settingsOpen && (
-              <div className="settings-popover" role="menu" aria-label={t(lang, 'settings')}>
-                <div className="settings-section">
-                  <label className="settings-label">{t(lang, 'language')}</label>
-                  <button
-                    role="menuitemradio"
-                    aria-checked={lang === 'en'}
-                    onClick={() => setLang('en')}
-                    className={lang === 'en' ? 'settings-item active' : 'settings-item'}
-                  >
-                    {t(lang, 'languageEn')}
-                  </button>
-                  <button
-                    role="menuitemradio"
-                    aria-checked={lang === 'ru'}
-                    onClick={() => setLang('ru')}
-                    className={lang === 'ru' ? 'settings-item active' : 'settings-item'}
-                  >
-                    {t(lang, 'languageRu')}
-                  </button>
-                </div>
-              </div>
-            )}
+            <button
+              className="lang-toggle"
+              onClick={() => setLang(lang === 'en' ? 'ru' : 'en')}
+              aria-label={lang === 'en' ? 'Switch language to Russian' : 'Switch language to English'}
+              title={lang === 'en' ? 'Switch language to Russian' : 'Switch language to English'}
+            >
+              {lang === 'en' ? 'EN' : 'RU'}
+            </button>
           </div>
         </header>
         <div className="tab-content">

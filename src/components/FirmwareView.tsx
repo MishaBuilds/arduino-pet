@@ -99,18 +99,18 @@ export function FirmwareView() {
         <div className="card">
           <strong>{t('serialCommands')}</strong>
           <ul className="fw-commands">
-            <li><code>'1'</code>..<code>'4'</code> — характер: CALM, SHY, CHEERFUL, GRUMPY; сохраняется в EEPROM (адрес 2).</li>
-            <li><code>'m'</code> / <code>'M'</code> — тихий режим Mute: глушит зуммер и сохраняется в EEPROM (адрес 3).</li>
-            <li><code>'d'</code> / <code>'D'</code> — живая диагностика: LDR, микрофон, наклон, DHT11, адрес LCD и текущее состояние.</li>
+            <li>{lang === 'en' ? <><code>'1'</code>..<code>'4'</code> — personality: CALM, SHY, CHEERFUL, GRUMPY; saved to EEPROM (address 2).</> : <>коды <code>'1'</code>..<code>'4'</code> — характер: CALM, SHY, CHEERFUL, GRUMPY; сохраняется в EEPROM (адрес 2).</>}</li>
+            <li>{lang === 'en' ? <><code>'m'</code> / <code>'M'</code> — mute mode: silences the buzzer and saves to EEPROM (address 3).</> : <>коды <code>'m'</code> / <code>'M'</code> — тихий режим Mute: глушит зуммер и сохраняется в EEPROM (адрес 3).</>}</li>
+            <li>{lang === 'en' ? <><code>'d'</code> / <code>'D'</code> — live diagnostics: LDR, microphone, tilt, DHT11, LCD address and current state.</> : <>коды <code>'d'</code> / <code>'D'</code> — живая диагностика: LDR, микрофон, наклон, DHT11, адрес LCD и текущее состояние.</>}</li>
           </ul>
         </div>
       </div>
 
       <h3>{t('whatItDoes')}</h3>
       <ul className="fw-features">
-        <li>LCD1602A показывает температуру и влажность с DHT11, статус <code>[M]</code> при тихом режиме.</li>
-        <li>Матрица 8×8: моргание, кадры сна и радости, пробуждение через удивление (SURPRISE).</li>
-        <li>Зуммер играет неблокирующие короткие мелодии; в режиме Mute звук полностью отключён.</li>
+        <li>{lang === 'en' ? 'LCD1602A shows temperature and humidity from DHT11, status <code>[M]</code> in mute mode.' : 'LCD1602A показывает температуру и влажность с DHT11, статус <code>[M]</code> при тихом режиме.'}</li>
+        <li>{lang === 'en' ? '8×8 matrix: blinking, sleep and happy frames, wake-up via surprise (SURPRISE).' : 'Матрица 8×8: моргание, кадры сна и радости, пробуждение через удивление (SURPRISE).'}</li>
+        <li>{lang === 'en' ? 'Buzzer plays non-blocking short melodies; in Mute mode sound is fully off.' : 'Зуммер играет неблокирующие короткие мелодии; в режиме Mute звук полностью отключён.'}</li>
       </ul>
 
       <h3>{t('pins')}</h3>
