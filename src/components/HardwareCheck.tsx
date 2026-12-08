@@ -46,10 +46,15 @@ export function HardwareCheck() {
           .replace('{col}', String(col))
           .replace('{colPin}', String(colPin));
       case 'rotated':
+        // A 180° rotation in the plane moves the visual cell (row, col) to the
+        // documented cell (invRow, invCol). On a DIP-16 the lead positions swap
+        // pairwise (pin 1 ↔ 9, 2 ↔ 10, … 8 ↔ 16) but pin functions do not move,
+        // so the pins to drive are the pins of the inverted row and column —
+        // no pin arithmetic (17 - pin would mirror the package instead).
         return t('resultRotated')
-          .replace('{rowPin}', String(rowPin))
+          .replace('{rowPin}', String(pinByRow.get(invRow) ?? 0))
           .replace('{invRow}', String(invRow))
-          .replace('{colPin}', String(colPin))
+          .replace('{colPin}', String(pinByCol.get(invCol) ?? 0))
           .replace('{invCol}', String(invCol));
       case 'commonCathode':
         return t('resultCommonCathode');

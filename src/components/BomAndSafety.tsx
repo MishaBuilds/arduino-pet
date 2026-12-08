@@ -11,6 +11,7 @@ import {
   connections,
   MATRIX_1588BS_PINOUT,
   MATRIX_ROW_PINS,
+  type PowerLoad,
   type PowerScenario,
 } from '../data/electrical';
 
@@ -51,6 +52,46 @@ const RESISTOR_LABEL: Record<string, string> = {
 
 const resistorLabel = (nominal: string, lang: Lang) => (lang === 'en' ? (RESISTOR_LABEL[nominal] ?? nominal) : nominal);
 
+// English labels of the power-budget rows; the data source (electrical.ts) is Russian.
+const EN_POWER_LABEL: Record<string, string> = {
+  arduino_uno_board: 'Arduino UNO R3 (whole board)',
+  hc595_logic: 'SN74HC595N (logic, ICC)',
+  dht11: 'DHT11',
+  ldr_divider: 'LDR 5516 + 10 kΩ',
+  tilt_pullup: 'SW-520D + internal pull-up',
+  matrix_leds: 'LED matrix 1588BS (direct rows + HC595)',
+  lcd_module: 'LCD1602A + I2C module (with backlight)',
+  microphone_module: 'Microphone module',
+  buzzer: 'Buzzer (type not confirmed)',
+};
+
+// Scenario-dependent notes differ per scenario, exactly like the Russian source.
+const EN_POWER_NOTE: Record<string, string> = {
+  arduino_uno_board:
+    "The board's own consumption (ATmega328P, USB-UART, indicators, regulator) is not given as a single datasheet number. Measurement required.",
+  hc595_logic: 'TI SCLS041J: ICC max 160 µA at 6 V. Output current is counted in the matrix row.',
+  ldr_divider: 'Upper estimate in bright light: 5 V / 20 kΩ.',
+  tilt_pullup: 'Closed contact with the internal 20 kΩ pull-up; open contact draws 0.',
+  lcd_module: 'Backlight and I2C board current depends on the module. Measurement or module datasheet required.',
+  microphone_module: 'Module model is not fixed (LM393 / MAX4466 / MAX9814 differ in current). Measurement required.',
+  buzzer:
+    'Buzzer type and current not confirmed. The 220 Ω resistor limits D11 current to ≈23.9 mA even on a short (below the 40 mA absolute max), but the buzzer type must still be measured.',
+};
+
+const powerNoteEn = (item: PowerLoad, scenario: PowerScenario): string => {
+  if (item.id === 'dht11') {
+    return scenario === 'matrix64'
+      ? 'Maximum conversion current 2.5 mA (datasheet).'
+      : 'Average 0.5 mA; conversion peak 2.5 mA counted in the maximum-load scenario.';
+  }
+  if (item.id === 'matrix_leds') {
+    return scenario === 'matrix64'
+      ? 'Average frame current with all 64 LEDs and −5 % column resistor tolerance. Current flows from row pins D2–D7/A2/A3 through the LEDs into the HC595 and is counted once.'
+      : 'Average current per full frame; one row active per slot. Row pins and HC595 outputs carry the same current, so it is counted once.';
+  }
+  return EN_POWER_NOTE[item.id] ?? item.note;
+};
+
 const mainModuleIds = ['breadboard', 'hc595', 'matrix', 'lcd', 'dht', 'ldr', 'mic', 'tilt', 'buzzer'];
 
 export function BomAndSafety() {
@@ -72,7 +113,10 @@ export function BomAndSafety() {
   const buzzer220Count = connections.filter((c) => c.resistor === BUZZER_RESISTOR_LABEL).length;
   const pull10kCount = connections.filter((c) => c.resistor === '10 кОм').length;
 
-  const unknownLabels = budget.items.filter((i) => i.kind === 'unknown').map((i) => i.label);
+  const itemLabel = (i: PowerLoad) => (lang === 'en' ? (EN_POWER_LABEL[i.id] ?? i.label) : i.label);
+  const itemNote = (i: PowerLoad) => (lang === 'en' ? powerNoteEn(i, scenario) : i.note);
+
+  const unknownLabels = budget.items.filter((i) => i.kind === 'unknown').map(itemLabel);
   const activeScenario = scenarioDefs.find((s) => s.id === scenario)!;
 
   return (
@@ -147,10 +191,10 @@ export function BomAndSafety() {
         <tbody>
           {budget.items.map((item) => (
             <tr key={item.id}>
-              <td>{item.label}</td>
+              <td>{itemLabel(item)}</td>
               <td>{kindLabels[lang][item.kind]}</td>
               <td>{fmtMa(lang, item.currentMa)}</td>
-              <td>{item.note}</td>
+              <td>{itemNote(item)}</td>
             </tr>
           ))}
         </tbody>

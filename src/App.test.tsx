@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import App from './App';
 import firmwareSource from '../firmware/ArduinoPet/ArduinoPet.ino?raw';
 import { assemblySteps } from './data/electrical';
+import { TICK_MS } from './components/PetSimulator';
 import { type SerialPort } from './components/WebSerialPanel';
 
 // jsdom has no ResizeObserver; Schematic observes its container with it.
@@ -22,6 +23,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 const stepStripButton = (index: number) =>
@@ -32,6 +34,30 @@ const lcdLines = (container: HTMLElement) =>
 
 const openSimulator = () => {
   fireEvent.click(screen.getByRole('button', { name: 'Симулятор' }));
+};
+
+// The simulator measures the real time between ticks, so the tests drive a
+// fake performance.now in lockstep with the fake interval timers.
+let simNow = 0;
+const startSimClock = () => {
+  simNow = 0;
+  vi.spyOn(performance, 'now').mockImplementation(() => simNow);
+};
+/** Advance the simulator by real ms: one tick per TICK_MS, dt == TICK_MS. */
+const advanceSim = (ms: number) => {
+  act(() => {
+    for (let done = 0; done < ms; done += TICK_MS) {
+      simNow += TICK_MS;
+      vi.advanceTimersByTime(TICK_MS);
+    }
+  });
+};
+/** A single tick reporting a huge real delta (a throttled background tab). */
+const advanceSimOneHugeTick = (deltaMs: number) => {
+  simNow += deltaMs;
+  act(() => {
+    vi.advanceTimersByTime(TICK_MS);
+  });
 };
 
 describe('App UI (jsdom)', () => {
@@ -144,6 +170,18 @@ describe('App UI (jsdom)', () => {
     // Scenarios switch the result text.
     fireEvent.click(screen.getByRole('button', { name: 'Перевёрнута на 180°' }));
     expect(container.textContent).toContain('Перевёрнута на 180°');
+    // Rotated: the visual cell R1,C1 is the documented cell R8,C8, so the pins
+    // to drive are the pins of row 8 (№5) and column 8 (№16).
+    expect(container.textContent).toContain('вывод №5 — анод строки 8');
+    expect(container.textContent).toContain('вывод №16 — катод столбца 8');
+
+    // The opposite corner stays symmetric: R8,C8 rotated → pins of row 1 / column 1.
+    // (The preset resets the scenario to "matched", so select it again.)
+    fireEvent.click(screen.getByRole('button', { name: 'R8, C8' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Перевёрнута на 180°' }));
+    expect(container.textContent).toContain('вывод №9 — анод строки 1');
+    expect(container.textContent).toContain('вывод №13 — катод столбца 1');
+
     fireEvent.click(screen.getByRole('button', { name: '1588AS (общий катод)' }));
     expect(container.textContent).toContain('1588AS (общий катод)');
     fireEvent.click(screen.getByRole('button', { name: 'Совпало' }));
@@ -307,6 +345,47 @@ describe('App UI (jsdom)', () => {
     expect(screen.getByText(/Собрано: 0 \//)).toBeInTheDocument();
   });
 
+  it('an empty or whitespace-only stored step opens the overview, not step 1', () => {
+    localStorage.setItem('arduino-pet-step-v1', '   ');
+    render(<App />);
+    expect(screen.getByText(/обзор всей схемы/i)).toBeInTheDocument();
+    expect(screen.queryByText(new RegExp(`Шаг 1 из ${assemblySteps.length}`))).not.toBeInTheDocument();
+  });
+
+  it('two open guide tabs keep checked ids in sync', () => {
+    const stepButtonIn = (container: HTMLElement, index: number) =>
+      container.querySelectorAll('.step-strip button')[index] as HTMLButtonElement;
+    const rowsIn = (container: HTMLElement) =>
+      [...container.querySelectorAll('ol.conns li.conn-row')] as HTMLElement[];
+
+    const tabA = render(<App />);
+    fireEvent.click(stepButtonIn(tabA.container, 1)); // step 2
+    const firstId = rowsIn(tabA.container)[0].getAttribute('data-connection-id')!;
+    fireEvent.click(rowsIn(tabA.container)[0].querySelector('input[type="checkbox"]')!);
+    expect(localStorage.getItem('arduino-pet-assembly-checked-v1')).toContain(firstId);
+
+    // Tab B mounts with a stale snapshot: its first render must not overwrite storage.
+    const tabB = render(<App />);
+    expect(localStorage.getItem('arduino-pet-assembly-checked-v1')).toContain(firstId);
+
+    // A toggle in tab B merges tab A's progress instead of dropping it.
+    fireEvent.click(stepButtonIn(tabB.container, 1));
+    const secondId = rowsIn(tabB.container)[1].getAttribute('data-connection-id')!;
+    fireEvent.click(rowsIn(tabB.container)[1].querySelector('input[type="checkbox"]')!);
+    expect(JSON.parse(localStorage.getItem('arduino-pet-assembly-checked-v1')!)).toEqual(
+      expect.arrayContaining([firstId, secondId]),
+    );
+
+    // Tab A adopts the other tab's change through the storage event.
+    fireEvent(window, new StorageEvent('storage', { key: 'arduino-pet-assembly-checked-v1' }));
+    expect(rowsIn(tabA.container)[1].querySelector('input[type="checkbox"]')).toBeChecked();
+
+    // A reset in tab B propagates to tab A as well.
+    fireEvent.click(tabB.container.querySelector('.guide-reset') as HTMLButtonElement);
+    fireEvent(window, new StorageEvent('storage', { key: 'arduino-pet-assembly-checked-v1' }));
+    expect(rowsIn(tabA.container).some((row) => row.querySelector('input')?.checked)).toBe(false);
+  });
+
   it('Firmware tab documents the Mute and diagnostics commands', () => {
     render(<App />);
     fireEvent.click(screen.getByRole('button', { name: 'Прошивка' }));
@@ -331,60 +410,49 @@ describe('App UI (jsdom)', () => {
 
   it('simulator: darkness sleeps the pet and light wakes it through SURPRISE', () => {
     vi.useFakeTimers();
+    startSimClock();
     const { container } = render(<App />);
     openSimulator();
 
     fireEvent.click(screen.getByRole('button', { name: 'Темно' }));
-    act(() => {
-      vi.advanceTimersByTime(200);
-    });
+    advanceSim(200);
     expect(lcdLines(container)[1]).toBe('Mood: SLEEP     ');
 
     fireEvent.click(screen.getByRole('button', { name: 'Светло' }));
-    act(() => {
-      vi.advanceTimersByTime(200);
-    });
+    advanceSim(200);
     expect(lcdLines(container)[1]).toBe('Mood: SURPRI    ');
 
-    act(() => {
-      vi.advanceTimersByTime(1100);
-    });
+    advanceSim(1100);
     expect(lcdLines(container)[1]).toBe('Mood: NORMAL    ');
   });
 
   it('simulator: clap wins over idle but a tilt interrupts SCARED', () => {
     vi.useFakeTimers();
+    startSimClock();
     const { container } = render(<App />);
     openSimulator();
 
     fireEvent.click(screen.getByRole('button', { name: 'Хлопок (громкий звук)' }));
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
+    advanceSim(100);
     expect(lcdLines(container)[1]).toBe('Mood: SCARED    ');
 
     fireEvent.click(screen.getByRole('button', { name: 'Наклонить / Потрясти' }));
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
+    advanceSim(100);
     expect(lcdLines(container)[1]).toBe('Mood: ANGRY     ');
   });
 
   it('simulator: DHT failure, Mute and diagnostics update the LCD and Serial log', () => {
     vi.useFakeTimers();
+    startSimClock();
     const { container } = render(<App />);
     openSimulator();
 
     fireEvent.click(screen.getByRole('checkbox', { name: /Сбой DHT11/ }));
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
+    advanceSim(100);
     expect(lcdLines(container)[0]).toBe('--C --% CALM    ');
 
     fireEvent.click(screen.getByRole('button', { name: 'Mute ([M])' }));
-    act(() => {
-      vi.advanceTimersByTime(100);
-    });
+    advanceSim(100);
     expect(lcdLines(container)[1]).toBe('Mood: NORMAL[M] ');
 
     fireEvent.click(screen.getByRole('button', { name: 'Диагностика (d)' }));
@@ -397,21 +465,152 @@ describe('App UI (jsdom)', () => {
 
   it('simulator: CHEERFUL keeps all 16 characters and pulses HAPPY on its timer', () => {
     vi.useFakeTimers();
+    startSimClock();
     const { container } = render(<App />);
     openSimulator();
 
     fireEvent.click(screen.getByRole('button', { name: 'CHEERFUL' }));
     expect(lcdLines(container)[0]).toBe('24C 45% CHEERFUL');
 
-    act(() => {
-      vi.advanceTimersByTime(5000);
-    });
+    advanceSim(5000);
     expect(lcdLines(container)[1]).toBe('Mood: HAPPY     ');
 
-    act(() => {
-      vi.advanceTimersByTime(700);
-    });
+    advanceSim(700);
     expect(lcdLines(container)[1]).toBe('Mood: NORMAL    ');
+  });
+
+  it('simulator: a long inactive tab does not fast-forward the mood (dt is clamped)', () => {
+    vi.useFakeTimers();
+    startSimClock();
+    const { container } = render(<App />);
+    openSimulator();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Хлопок (громкий звук)' }));
+    advanceSim(TICK_MS);
+    expect(lcdLines(container)[1]).toBe('Mood: SCARED    ');
+
+    // Background tab: one tick reports 5 s of real time; the step is clamped,
+    // so SCARED (800 ms) is still running instead of being skipped entirely.
+    advanceSimOneHugeTick(5000);
+    expect(lcdLines(container)[1]).toBe('Mood: SCARED    ');
+
+    advanceSim(1000);
+    expect(lcdLines(container)[1]).toBe('Mood: NORMAL    ');
+  });
+
+  it('simulator: micSpan is reported for one tick and cleared on the next', () => {
+    vi.useFakeTimers();
+    startSimClock();
+    const { container } = render(<App />);
+    openSimulator();
+    const log = () => container.querySelector('.sim-log')?.textContent ?? '';
+
+    fireEvent.click(screen.getByRole('button', { name: 'Хлопок (громкий звук)' }));
+    advanceSim(TICK_MS);
+    fireEvent.click(screen.getByRole('button', { name: 'Диагностика (d)' }));
+    expect(log()).toContain('MIC: 480');
+
+    advanceSim(TICK_MS);
+    fireEvent.click(screen.getByRole('button', { name: 'Диагностика (d)' }));
+    expect(log()).toContain('MIC: 0');
+  });
+
+  it('simulator: a repeated clap replays SCARED and never overlaps the previous melody', () => {
+    const events: { type: 'start' | 'stop' }[] = [];
+    class FakeGain {
+      gain = { setValueAtTime: () => {}, exponentialRampToValueAtTime: () => {} };
+      connect(target: unknown) {
+        return target;
+      }
+    }
+    class FakeOscillator {
+      type = '';
+      frequency = { value: 0 };
+      onended: (() => void) | null = null;
+      connect(target: unknown) {
+        return target;
+      }
+      start() {
+        events.push({ type: 'start' });
+      }
+      stop() {
+        events.push({ type: 'stop' });
+      }
+    }
+    class FakeAudioContext {
+      currentTime = 0;
+      destination = {};
+      createOscillator() {
+        return new FakeOscillator();
+      }
+      createGain() {
+        return new FakeGain();
+      }
+      resume() {
+        return Promise.resolve();
+      }
+      close() {
+        return Promise.resolve();
+      }
+    }
+    vi.stubGlobal('AudioContext', FakeAudioContext);
+
+    vi.useFakeTimers();
+    startSimClock();
+    const { container } = render(<App />);
+    openSimulator();
+    const clapButton = screen.getByRole('button', { name: 'Хлопок (громкий звук)' });
+
+    fireEvent.click(clapButton); // first SCARED
+    advanceSim(TICK_MS); // the tick that consumes the clap plays the melody
+    expect(events.filter((e) => e.type === 'start')).toHaveLength(2);
+
+    advanceSim(900); // SCARED (CALM: 800 ms) is over
+    fireEvent.click(clapButton); // second SCARED, same mood, new reaction
+    advanceSim(TICK_MS);
+
+    const starts = events.map((e, i) => (e.type === 'start' ? i : -1)).filter((i) => i >= 0);
+    expect(starts).toHaveLength(4);
+    // stopAudio() ran before the second melody: both old oscillators are stopped.
+    const stopsBeforeSecondMelody = events
+      .slice(0, starts[2])
+      .filter((e) => e.type === 'stop').length;
+    expect(stopsBeforeSecondMelody).toBeGreaterThanOrEqual(2);
+
+    // Mute stops the running melody and silences the next reaction.
+    fireEvent.click(screen.getByRole('button', { name: 'Mute ([M])' }));
+    fireEvent.click(clapButton);
+    advanceSim(TICK_MS);
+    expect(events.filter((e) => e.type === 'start')).toHaveLength(4);
+    expect(lcdLines(container)[1]).toBe('Mood: SCARED[M] ');
+  });
+
+  it('simulator: keeps personality and mute across tab switches', () => {
+    const { container } = render(<App />);
+    openSimulator();
+
+    fireEvent.click(screen.getByRole('button', { name: 'CHEERFUL' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Mute ([M])' }));
+    expect(localStorage.getItem('arduino-pet-sim-personality-v1')).toBe('CHEERFUL');
+    expect(localStorage.getItem('arduino-pet-sim-muted-v1')).toBe('1');
+
+    fireEvent.click(screen.getByRole('button', { name: 'BOM и питание' }));
+    expect(screen.queryByRole('button', { name: 'Mute ([M])' })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Симулятор' }));
+    expect(screen.getByRole('button', { name: 'CHEERFUL' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'Mute ([M])' })).toHaveClass('active');
+    expect(lcdLines(container)[1]).toBe('Mood: NORMAL[M] ');
+  });
+
+  it('simulator: invalid stored personality or mute falls back to the defaults', () => {
+    localStorage.setItem('arduino-pet-sim-personality-v1', 'BOGUS');
+    localStorage.setItem('arduino-pet-sim-muted-v1', 'yes');
+    render(<App />);
+    openSimulator();
+
+    expect(screen.getByRole('button', { name: 'CALM' })).toHaveClass('active');
+    expect(screen.getByRole('button', { name: 'Mute ([M])' })).not.toHaveClass('active');
   });
 
   it('"Скрыть будущие шаги" hides wires of later steps on an early step', () => {
@@ -498,10 +697,14 @@ describe('App UI (jsdom)', () => {
 
   it('Firmware tab: Web Serial connect, incoming line, send command (d), disconnect', async () => {
     const encoder = new TextEncoder();
+    let finishRead: (() => void) | undefined;
     const reader = {
       read: vi.fn()
         .mockResolvedValueOnce({ value: encoder.encode('Mood: CALM\n'), done: false })
-        .mockResolvedValueOnce({ value: null, done: true }),
+        .mockImplementationOnce(() => new Promise<{ value: null; done: true }>((resolve) => {
+          finishRead = () => resolve({ value: null, done: true });
+        })),
+      cancel: vi.fn().mockImplementation(async () => finishRead?.()),
       releaseLock: vi.fn(),
     } as unknown as ReadableStreamDefaultReader<Uint8Array>;
 
@@ -519,6 +722,8 @@ describe('App UI (jsdom)', () => {
       writable: { getWriter: vi.fn().mockReturnValue(writer) },
       open: vi.fn().mockResolvedValue(undefined),
       close: vi.fn().mockResolvedValue(undefined),
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
     } as unknown as SerialPort;
 
     const serial = { requestPort: vi.fn().mockResolvedValue(port) };
@@ -606,6 +811,83 @@ describe('App UI (jsdom)', () => {
     expect(screen.queryByText('Примерка своего лица')).not.toBeInTheDocument();
   });
 
+  it('FaceEditor: an empty face name still generates valid C++ (CUSTOM fallback)', () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Симулятор' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Редактор лиц 8×8' }));
+
+    fireEvent.change(document.querySelector('.face-input') as HTMLInputElement, {
+      target: { value: '' },
+    });
+    expect(document.querySelector('.face-cpp-code')?.textContent).toContain('const byte FACE_CUSTOM[8]');
+  });
+
+  it('FaceEditor: blocked clipboard shows an error, the execCommand fallback still copies', async () => {
+    const writeText = vi.fn().mockRejectedValue(new Error('blocked'));
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+    const execCommand = vi.fn().mockReturnValue(false);
+    Object.defineProperty(document, 'execCommand', { value: execCommand, configurable: true });
+
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Симулятор' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Редактор лиц 8×8' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Скопировать C++ код' }));
+
+    expect(await screen.findByText(/Не удалось скопировать/)).toBeInTheDocument();
+    expect(execCommand).toHaveBeenCalledWith('copy');
+
+    execCommand.mockReturnValue(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Скопировать C++ код' }));
+    expect(await screen.findByRole('button', { name: 'Скопировано' })).toBeInTheDocument();
+    expect(screen.queryByText(/Не удалось скопировать/)).not.toBeInTheDocument();
+  });
+
+  it('FaceEditor: a new copy replaces the pending status timer, unmount clears it', async () => {
+    vi.useFakeTimers();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText },
+      configurable: true,
+    });
+
+    const { unmount } = render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Симулятор' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Редактор лиц 8×8' }));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Скопировать C++ код' }));
+    await act(async () => {});
+    expect(screen.getByRole('button', { name: 'Скопировано' })).toBeInTheDocument();
+
+    // Second copy inside the first window cancels the first timer...
+    await act(async () => {
+      vi.advanceTimersByTime(1000);
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Скопировано' }));
+    await act(async () => {});
+    expect(writeText).toHaveBeenCalledTimes(2);
+
+    // ... so the status still shows when the first timer would have fired.
+    await act(async () => {
+      vi.advanceTimersByTime(1500);
+    });
+    expect(screen.getByRole('button', { name: 'Скопировано' })).toBeInTheDocument();
+    await act(async () => {
+      vi.advanceTimersByTime(600);
+    });
+    expect(screen.getByRole('button', { name: 'Скопировать C++ код' })).toBeInTheDocument();
+
+    // Unmount clears the pending timer instead of leaking it.
+    fireEvent.click(screen.getByRole('button', { name: 'Скопировать C++ код' }));
+    await act(async () => {});
+    const clearTimeoutSpy = vi.spyOn(window, 'clearTimeout');
+    unmount();
+    expect(clearTimeoutSpy).toHaveBeenCalled();
+    clearTimeoutSpy.mockRestore();
+  });
+
   it('theme toggle: clicking header button switches theme and persists in localStorage', () => {
     localStorage.clear();
     localStorage.setItem('arduino-pet-lang-v1', 'ru');
@@ -678,6 +960,27 @@ describe('App UI (jsdom)', () => {
     expect(screen.getByText('1588BS pinout tester')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Corner (R1, C1)' })).toBeInTheDocument();
     expect(screen.getByText('+5V → 1 kΩ → anode')).toBeInTheDocument();
+  });
+
+  it('BOM & Power tab in English translates the power-budget labels and notes', () => {
+    localStorage.clear();
+    localStorage.setItem('arduino-pet-lang-v1', 'ru');
+    render(<App />);
+    fireEvent.click(screen.getByRole('button', { name: 'Switch language to English' }));
+    fireEvent.click(screen.getByRole('button', { name: 'BOM & Power' }));
+
+    const text = document.querySelector('.bom-view')?.textContent ?? '';
+    expect(text).toContain('SN74HC595N (logic, ICC)');
+    expect(text).toContain('LED matrix 1588BS (direct rows + HC595)');
+    expect(text).toContain('Buzzer (type not confirmed)');
+    expect(text).toContain('Arduino UNO R3 (whole board)');
+    // The unknown-loads note lists English labels, not the Russian data source.
+    expect(text).not.toContain('Зуммер');
+    expect(text).not.toContain('потребления');
+
+    // Switching the scenario keeps the English notes (matrix64 wording).
+    fireEvent.click(screen.getByRole('button', { name: 'Matrix 64 LEDs' }));
+    expect(document.querySelector('.bom-view')?.textContent).toContain('all 64 LEDs');
   });
 
   describe('default settings (empty localStorage)', () => {

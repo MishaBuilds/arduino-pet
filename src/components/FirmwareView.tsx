@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n/useI18n';
 import { tFirmware } from '../i18n/ui';
 import { WebSerialPanel } from './WebSerialPanel';
@@ -45,6 +45,7 @@ export function FirmwareView() {
     return v;
   };
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
   const lines = useMemo(() => firmwareSource.replace(/\r\n/g, '\n').split('\n'), []);
   const pinRows = useMemo(
     () =>
@@ -75,9 +76,24 @@ export function FirmwareView() {
       }
       document.body.removeChild(ta);
     }
+    // One status timer at a time: the previous one must not clear a fresh status.
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
     setCopied(ok);
-    window.setTimeout(() => setCopied(false), 2000);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 2000);
   }, []);
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    []
+  );
 
   return (
     <div className="firmware-view">

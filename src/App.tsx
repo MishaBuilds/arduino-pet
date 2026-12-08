@@ -32,8 +32,8 @@ function loadTab(): Tab {
 function loadStep(): number | null {
   try {
     const raw = localStorage.getItem(STEP_STORAGE_KEY);
-    if (raw === null) return null;
-    const index = Number(raw);
+    if (raw === null || raw.trim() === '') return null;
+    const index = Number(raw.trim());
     if (Number.isInteger(index) && index >= 0 && index < assemblySteps.length) return index;
   } catch {
     // Same as above: storage failures degrade to the default view.

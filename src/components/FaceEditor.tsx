@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '../i18n/useI18n';
 import { tFaceEditor } from '../i18n/ui';
 import type { Lang } from '../i18n/ui';
@@ -32,6 +32,8 @@ export function FaceEditor({ faces, onApplyToPet, onBackToSimulator }: FaceEdito
   const [grid, setGrid] = useState<FaceMask>(Array(ROWS).fill(0));
   const [faceName, setFaceName] = useState('CUSTOM');
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
+  const copyTimerRef = useRef<number | null>(null);
 
   const rowCounts = useMemo(() => grid.map((byte) => rowLitCount(byte)), [grid]);
   const totalLit = useMemo(() => totalLitCount(grid), [grid]);
@@ -60,15 +62,55 @@ export function FaceEditor({ faces, onApplyToPet, onBackToSimulator }: FaceEdito
     [faces]
   );
 
+  // An empty name would emit an invalid identifier ("FACE_[8]"): fall back to CUSTOM.
+  const safeFaceName = faceName.trim() || 'CUSTOM';
   const cppCode = useMemo(
-    () => `const byte FACE_${faceName}[8] = { ${faceToCppLiteral(grid)} };`,
-    [faceName, grid]
+    () => `const byte FACE_${safeFaceName}[8] = { ${faceToCppLiteral(grid)} };`,
+    [safeFaceName, grid]
+  );
+
+  const showCopyStatus = (ok: boolean) => {
+    if (copyTimerRef.current !== null) {
+      window.clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    setCopied(ok);
+    setCopyError(!ok);
+    copyTimerRef.current = window.setTimeout(() => {
+      setCopied(false);
+      setCopyError(false);
+      copyTimerRef.current = null;
+    }, 2000);
+  };
+
+  useEffect(
+    () => () => {
+      if (copyTimerRef.current !== null) window.clearTimeout(copyTimerRef.current);
+    },
+    []
   );
 
   const copyCpp = async () => {
-    await navigator.clipboard.writeText(cppCode);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(cppCode);
+      ok = true;
+    } catch {
+      // Blocked clipboard (no permission, insecure context): fall back to execCommand.
+      const ta = document.createElement('textarea');
+      ta.value = cppCode;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        ok = document.execCommand('copy');
+      } catch {
+        ok = false;
+      }
+      document.body.removeChild(ta);
+    }
+    showCopyStatus(ok);
   };
 
   const applyToPet = () => {
@@ -170,6 +212,11 @@ export function FaceEditor({ faces, onApplyToPet, onBackToSimulator }: FaceEdito
           <button type="button" className="face-btn face-btn-copy" onClick={copyCpp}>
             {copied ? t('copied') : t('copyCode')}
           </button>
+          {copyError && (
+            <span className="face-copy-error" role="status">
+              {t('copyError')}
+            </span>
+          )}
         </div>
         <pre className="face-cpp-code">{cppCode}</pre>
       </div>

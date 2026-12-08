@@ -506,6 +506,17 @@ void printDiagnostics() {
   Serial.print(F(" mute=")); Serial.println(isMuted ? 1 : 0);
 }
 
+// Single writer for the persisted settings: the signature and both saved
+// fields are always written together. A fresh EEPROM reads 0xFF in every byte,
+// so writing one field alone would leave the other one blank — and a later
+// single-field write would mix a valid field with a blank signature.
+void saveSettings() {
+  EEPROM.update(EEPROM_SIG0, PERSONALITY_SIG0);
+  EEPROM.update(EEPROM_SIG1, PERSONALITY_SIG1);
+  EEPROM.update(EEPROM_PERSONALITY_ADDR, (byte)personality);
+  EEPROM.update(EEPROM_MUTE_ADDR, isMuted ? 1 : 0);
+}
+
 void setMuted(bool muted) {
   isMuted = muted;
   if (isMuted) {
@@ -513,7 +524,7 @@ void setMuted(bool muted) {
     melody = 0;
     noTone(PIN_BUZZER);
   }
-  EEPROM.update(EEPROM_MUTE_ADDR, isMuted ? 1 : 0);
+  saveSettings();
   Serial.print(F("Mute: ")); Serial.println(isMuted ? F("ON") : F("OFF"));
 }
 
@@ -536,22 +547,24 @@ void checkSerial() {
       continue;
     }
     personality = next;
-    EEPROM.update(EEPROM_SIG0, PERSONALITY_SIG0);
-    EEPROM.update(EEPROM_SIG1, PERSONALITY_SIG1);
-    EEPROM.update(EEPROM_PERSONALITY_ADDR, (byte)personality);
+    saveSettings();
     Serial.print(F("Personality: ")); Serial.println(personalityName(personality));
   }
 }
 
 void setup() {
   Serial.begin(9600);
-  // Restore personality and mute; blank or invalid EEPROM leaves the defaults.
+  // Restore personality and mute. A missing signature means blank or foreign
+  // EEPROM (all bytes 0xFF on a fresh chip): initialize it with the signature
+  // plus both defaults right away, so no field stays half-written.
   if (EEPROM.read(EEPROM_SIG0) == PERSONALITY_SIG0 &&
       EEPROM.read(EEPROM_SIG1) == PERSONALITY_SIG1) {
     byte saved = EEPROM.read(EEPROM_PERSONALITY_ADDR);
     if (saved <= GRUMPY) personality = (Personality)saved;
     byte savedMute = EEPROM.read(EEPROM_MUTE_ADDR);
     if (savedMute <= 1) isMuted = (savedMute == 1);
+  } else {
+    saveSettings();
   }
   // Fail-safe first: drive every anode row LOW before making it an output, so
   // no row is ever left floating or briefly HIGH during reset, then configure

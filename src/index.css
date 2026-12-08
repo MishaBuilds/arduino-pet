@@ -24,6 +24,9 @@ body,
   --text-muted: #64748b;
   --accent: #213547;
   --accent-hover: #162639;
+  --accent-contrast: #ffffff;
+  --hole-hint-bg: #e0f2fe;
+  --hole-hint-text: #075985;
   --success-bg: #ecfdf5;
   --success-border: #10b981;
   --success-text: #166534;
@@ -77,6 +80,9 @@ body,
   --text-muted: #94a3b8;
   --accent: #f8fafc;
   --accent-hover: #e2e8f0;
+  --accent-contrast: #0f172a;
+  --hole-hint-bg: #0c4a6e;
+  --hole-hint-text: #bae6fd;
   --success-bg: #064e3b;
   --success-border: #10b981;
   --success-text: #34d399;

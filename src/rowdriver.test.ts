@@ -360,6 +360,31 @@ describe('Firmware (ArduinoPet.ino)', () => {
     expect(bodyOf('setup')).toContain('isMuted = (savedMute == 1);');
   });
 
+  it('writes signature, personality and mute through one shared EEPROM writer', () => {
+    const writer = bodyOf('saveSettings');
+    for (const token of [
+      'EEPROM.update(EEPROM_SIG0, PERSONALITY_SIG0);',
+      'EEPROM.update(EEPROM_SIG1, PERSONALITY_SIG1);',
+      'EEPROM.update(EEPROM_PERSONALITY_ADDR, (byte)personality);',
+      'EEPROM.update(EEPROM_MUTE_ADDR, isMuted ? 1 : 0);',
+    ]) {
+      expect(writer).toContain(token);
+    }
+    // Both writers use the helper, so neither leaves a single field behind.
+    expect(bodyOf('setMuted')).toContain('saveSettings();');
+    expect(bodyOf('setMuted')).not.toContain('EEPROM.update');
+    expect(bodyOf('checkSerial')).toContain('saveSettings();');
+    expect(bodyOf('checkSerial')).not.toContain('EEPROM.update');
+  });
+
+  it('initializes a blank EEPROM with the signature and both defaults', () => {
+    const setup = bodyOf('setup');
+    expect(setup).toContain('saveSettings();');
+    // Reads still validate the stored range before using it.
+    expect(setup).toContain('if (saved <= GRUMPY) personality = (Personality)saved;');
+    expect(setup).toContain('if (savedMute <= 1) isMuted = (savedMute == 1);');
+  });
+
   it('answers the serial sensor diagnostics command', () => {
     const diagnostics = bodyOf('printDiagnostics');
     for (const token of ['LDR: ', 'MIC: ', 'TILT: ', 'DHT11: ', 'LCD: 0x', 'State: ']) {

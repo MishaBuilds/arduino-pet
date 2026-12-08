@@ -39,6 +39,42 @@ describe('LED matrix 1588BS pinout and geometry', () => {
     }
   });
 
+  it('lays the package out as a DIP-16: pins 1-8 bottom, 9-16 top right-to-left', () => {
+    const byPin = new Map(MATRIX_1588BS_PINOUT.map((p) => [p.physicalPin, p]));
+    const ys = MATRIX_1588BS_PINOUT.map((p) => p.y);
+    const midY = (Math.min(...ys) + Math.max(...ys)) / 2;
+    for (let pin = 1; pin <= 8; pin += 1) {
+      expect(byPin.get(pin)!.y).toBeGreaterThan(midY);
+      expect(byPin.get(pin + 8)!.y).toBeLessThan(midY);
+    }
+    // Bottom edge: left to right. Top edge: right to left.
+    for (let pin = 1; pin < 8; pin += 1) {
+      expect(byPin.get(pin + 1)!.x).toBeGreaterThan(byPin.get(pin)!.x);
+      expect(byPin.get(pin + 9)!.x).toBeLessThan(byPin.get(pin + 8)!.x);
+    }
+  });
+
+  it('a 180° rotation swaps pin positions pairwise (1↔9 … 8↔16), not 17 - pin', () => {
+    const byPin = new Map(MATRIX_1588BS_PINOUT.map((p) => [p.physicalPin, p]));
+    const xs = MATRIX_1588BS_PINOUT.map((p) => p.x);
+    const ys = MATRIX_1588BS_PINOUT.map((p) => p.y);
+    const midX = (Math.min(...xs) + Math.max(...xs)) / 2;
+    const midY = (Math.min(...ys) + Math.max(...ys)) / 2;
+
+    // Rotating the package 180° about its centre lands every pin exactly on
+    // its pairwise partner: 1 ↔ 9, 2 ↔ 10, …, 8 ↔ 16.
+    for (const pin of MATRIX_1588BS_PINOUT) {
+      const partner = byPin.get(pin.physicalPin <= 8 ? pin.physicalPin + 8 : pin.physicalPin - 8)!;
+      expect(partner.x, `pin ${pin.physicalPin} ↔ ${partner.physicalPin}`).toBeCloseTo(2 * midX - pin.x, 6);
+      expect(partner.y, `pin ${pin.physicalPin} ↔ ${partner.physicalPin}`).toBeCloseTo(2 * midY - pin.y, 6);
+    }
+
+    // 17 - pin is not that rotation: for pin 9 it points at pin 8, which stays
+    // on the bottom edge — a mirror/fold of the package, not a 180° turn.
+    expect(byPin.get(17 - 9)!.y).toBeCloseTo(byPin.get(1)!.y, 6);
+    expect(byPin.get(17 - 9)!.y).not.toBeCloseTo(byPin.get(9)!.y, 6);
+  });
+
   it('keeps the matrix component away from the 74HC595N body', () => {
     const m = componentById['matrix'];
     const u = componentById['hc595'];

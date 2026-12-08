@@ -10,7 +10,40 @@ type SimMood = 'SLEEP' | 'SCARED' | 'ANGRY' | 'NORMAL' | 'HAPPY' | 'SURPRISE';
 
 const LDR_DARK = 300;
 const LDR_BRIGHT = 450;
-const TICK_MS = 50;
+export const TICK_MS = 50;
+/**
+ * Upper bound for one simulation step. A throttled background tab reports a
+ * huge real delta; without the clamp the pet would skip whole moods, blinks
+ * and melodies in a single tick when the tab becomes visible again.
+ */
+const MAX_TICK_MS = 200;
+
+const PERSONALITY_KEY = 'arduino-pet-sim-personality-v1';
+const MUTED_KEY = 'arduino-pet-sim-muted-v1';
+
+/** Restored on every mount, so switching tabs does not lose these settings. */
+function loadPersonality(): SimPersonality {
+  try {
+    const raw = localStorage.getItem(PERSONALITY_KEY);
+    if (raw && (PERSONALITIES as readonly string[]).includes(raw)) return raw as SimPersonality;
+  } catch {
+    // Storage is optional; private mode must not break the first render.
+  }
+  return 'CALM';
+}
+
+function loadMuted(): boolean {
+  try {
+    return localStorage.getItem(MUTED_KEY) === '1';
+  } catch {
+    // Same as above: an unreadable storage means "not muted".
+  }
+  return false;
+}
+
+function loadInitialState(): SimState {
+  return { ...INITIAL_STATE, personality: loadPersonality(), muted: loadMuted() };
+}
 
 const PERSONALITIES: SimPersonality[] = ['CALM', 'SHY', 'CHEERFUL', 'GRUMPY'];
 
@@ -78,6 +111,8 @@ interface SimState {
   lastFaceSwap: number;
   faceAlt: boolean;
   muted: boolean;
+  /** Bumped on every sensor reaction (clap / tilt) that sets a mood. */
+  reactionId: number;
   tiltRead: number;
   tiltUntil: number;
   micSpan: number;
@@ -104,6 +139,7 @@ const INITIAL_STATE: SimState = {
   lastFaceSwap: 0,
   faceAlt: false,
   muted: false,
+  reactionId: 0,
   tiltRead: 1,
   tiltUntil: 0,
   micSpan: 0,
@@ -140,14 +176,22 @@ function setMood(s: SimState, mood: SimMood, duration: number) {
   s.blinking = false;
 }
 
-/** One 50 ms loop iteration, mirroring the order in ArduinoPet.ino loop(). */
-function tick(prev: SimState): SimState {
+/**
+ * One loop iteration, mirroring the order in ArduinoPet.ino loop().
+ * `dtMs` is the real time since the previous tick, clamped to MAX_TICK_MS so a
+ * long inactive (background) tab cannot fast-forward the simulation.
+ */
+function tick(prev: SimState, dtMs: number): SimState {
+  const dt = Math.min(Math.max(dtMs, 0), MAX_TICK_MS);
   const s: SimState = {
     ...prev,
-    now: prev.now + TICK_MS,
+    now: prev.now + dt,
     pendingLoud: 0,
     pendingTilt: 0,
     log: prev.log,
+    // The clap window lasts one tick: the consuming tick still reports the
+    // peak in the diagnostics, the next one must not keep a stale value.
+    micSpan: prev.pendingLoud > 0 ? prev.micSpan : 0,
   };
 
   if (!s.isDark && s.ldr < LDR_DARK) s.isDark = true;
@@ -168,8 +212,10 @@ function tick(prev: SimState): SimState {
 
   if (prev.pendingTilt > 0) {
     setMood(s, 'ANGRY', moodDuration(s.personality, 'ANGRY'));
+    s.reactionId = prev.reactionId + 1;
   } else if (prev.pendingLoud > 0 && s.mood !== 'ANGRY') {
     setMood(s, 'SCARED', moodDuration(s.personality, 'SCARED'));
+    s.reactionId = prev.reactionId + 1;
   }
 
   if (
@@ -244,10 +290,12 @@ export function PetSimulator() {
     }
     return v;
   };
-  const [state, setState] = useState<SimState>(INITIAL_STATE);
+  const [state, setState] = useState<SimState>(loadInitialState);
   const audioRef = useRef<AudioRig | null>(null);
   const mutedRef = useRef(state.muted);
   const previousMood = useRef<SimMood | null>(null);
+  const previousReaction = useRef(0);
+  const lastTickRef = useRef<number | null>(null);
   const [editorMode, setEditorMode] = useState(false);
   const [customFace, setCustomFace] = useState<FaceMask | null>(null);
   const [tryingOn, setTryingOn] = useState(false);
@@ -256,9 +304,37 @@ export function PetSimulator() {
     mutedRef.current = state.muted;
   }, [state.muted]);
 
+  // Personality and mute survive a tab switch (the simulator unmounts there).
   useEffect(() => {
-    const id = window.setInterval(() => setState(tick), TICK_MS);
-    return () => window.clearInterval(id);
+    try {
+      localStorage.setItem(PERSONALITY_KEY, state.personality);
+    } catch {
+      // Ignore quota / private-mode failures.
+    }
+  }, [state.personality]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(MUTED_KEY, state.muted ? '1' : '0');
+    } catch {
+      // Ignore quota / private-mode failures.
+    }
+  }, [state.muted]);
+
+  // Real elapsed time per step: a throttled background tab must not replay
+  // the missed ticks, so dt is measured and clamped inside tick().
+  useEffect(() => {
+    lastTickRef.current = performance.now();
+    const id = window.setInterval(() => {
+      const now = performance.now();
+      const dt = lastTickRef.current === null ? TICK_MS : now - lastTickRef.current;
+      lastTickRef.current = now;
+      setState((s) => tick(s, dt));
+    }, TICK_MS);
+    return () => {
+      window.clearInterval(id);
+      lastTickRef.current = null;
+    };
   }, []);
 
   useEffect(
@@ -313,6 +389,8 @@ export function PetSimulator() {
     if (!rig || mutedRef.current) return;
     const notes = MELODIES[name];
     if (!notes) return;
+    // Never stack a new melody on the running one.
+    stopAudio();
     let at = rig.ctx.currentTime;
     for (const note of notes) {
       const osc = rig.ctx.createOscillator();
@@ -331,13 +409,19 @@ export function PetSimulator() {
     }
   };
 
+  // reactionId in the deps: a repeated SCARED (two claps in a row) must sound
+  // again even though the mood itself did not change.
   useEffect(() => {
-    if (previousMood.current !== null && previousMood.current !== state.mood) {
+    if (
+      previousMood.current !== null &&
+      (previousMood.current !== state.mood || previousReaction.current !== state.reactionId)
+    ) {
       const melody = MELODY_FOR_MOOD[state.mood];
       if (melody) playMelody(melody);
     }
     previousMood.current = state.mood;
-  }, [state.mood]);
+    previousReaction.current = state.reactionId;
+  }, [state.mood, state.reactionId]);
 
   const lightOn = (bright: boolean) => {
     ensureAudio();

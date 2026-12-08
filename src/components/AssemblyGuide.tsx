@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   assemblySteps,
   componentById,
@@ -245,14 +245,32 @@ export function AssemblyGuide({
   const steps = assemblySteps;
   const step = activeStep === null ? null : steps[activeStep];
   const [checkedIds, setCheckedIds] = useState<Set<string>>(loadChecked);
+  // The initial state comes from storage: writing it back on mount would race
+  // a newer write of the other open tab, so the first save is skipped.
+  const skipFirstSave = useRef(true);
 
   useEffect(() => {
+    if (skipFirstSave.current) {
+      skipFirstSave.current = false;
+      return;
+    }
     saveChecked(checkedIds);
   }, [checkedIds]);
 
+  // A second tab changed the progress: adopt its version instead of overwriting it.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== STORAGE_KEY) return;
+      setCheckedIds(loadChecked());
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   const toggleChecked = (id: string) => {
     setCheckedIds((prev) => {
-      const next = new Set(prev);
+      // Merge with the actual storage, so progress checked in another tab survives.
+      const next = new Set([...loadChecked(), ...prev]);
       if (next.has(id)) next.delete(id);
       else next.add(id);
       return next;
@@ -263,9 +281,10 @@ export function AssemblyGuide({
     ids.length > 0 && ids.every((id) => checkedIds.has(id));
 
   const toggleStep = (ids: readonly string[]) => {
-    const allDone = stepDone(ids);
     setCheckedIds((prev) => {
-      const next = new Set(prev);
+      // Same merge as toggleChecked: decide "all done" on the actual storage state.
+      const next = new Set([...loadChecked(), ...prev]);
+      const allDone = ids.length > 0 && ids.every((id) => next.has(id));
       for (const id of ids) {
         if (allDone) next.delete(id);
         else next.add(id);

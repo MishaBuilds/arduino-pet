@@ -11,9 +11,21 @@ interface SerialPort {
   writable: WritableStream<Uint8Array> | null;
   open(options: { baudRate: number }): Promise<void>;
   close(): Promise<void>;
+  addEventListener(type: 'disconnect', listener: () => void): void;
+  removeEventListener(type: 'disconnect', listener: () => void): void;
 }
 
 export { type SerialPort };
+
+interface SerialConnection {
+  port: SerialPort;
+  reader: ReadableStreamDefaultReader<Uint8Array> | null;
+  writer: WritableStreamDefaultWriter<Uint8Array> | null;
+  readLoop: Promise<void> | null;
+  disconnectListener: (() => void) | null;
+  closePromise: Promise<void> | null;
+  stopped: boolean;
+}
 
 interface Serial {
   requestPort(options?: {}): Promise<SerialPort>;
@@ -65,39 +77,14 @@ export function WebSerialPanel() {
   const [input, setInput] = useState('');
   const [error, setError] = useState<string | null>(null);
 
-  const portRef = useRef<SerialPort | null>(null);
-  const readerRef = useRef<ReadableStreamDefaultReader<Uint8Array> | null>(null);
-  const writerRef = useRef<WritableStreamDefaultWriter<Uint8Array> | null>(null);
+  const connectionRef = useRef<SerialConnection | null>(null);
+  const generationRef = useRef(0);
+  const mountedRef = useRef(false);
   const decoderRef = useRef(new TextDecoder());
   const bufferRef = useRef('');
   const stopRef = useRef(false);
 
   const supported = hasSerialSupport();
-
-  useEffect(() => {
-    return () => {
-      stopRef.current = true;
-      if (readerRef.current) {
-        try {
-          readerRef.current.releaseLock();
-        } catch {
-          // noop
-        }
-      }
-      if (writerRef.current) {
-        try {
-          writerRef.current.releaseLock();
-        } catch {
-          // noop
-        }
-      }
-      if (portRef.current) {
-        void portRef.current.close().catch(() => {
-          // noop
-        });
-      }
-    };
-  }, []);
 
   const appendLine = useCallback((line: string) => {
     setLines((prev) => {
@@ -106,31 +93,136 @@ export function WebSerialPanel() {
     });
   }, []);
 
+  function closeResources(connection: SerialConnection): Promise<void> {
+    if (connectionRef.current === connection) connectionRef.current = null;
+    if (connection.closePromise) return connection.closePromise;
+
+    connection.closePromise = (async () => {
+      if (connection.disconnectListener) {
+        connection.port.removeEventListener('disconnect', connection.disconnectListener);
+        connection.disconnectListener = null;
+      }
+      try {
+        connection.reader?.releaseLock();
+      } catch {
+        // The reader may already have released its lock after a stream error.
+      }
+      try {
+        connection.writer?.releaseLock();
+      } catch {
+        // The writer may already have released its lock after a stream error.
+      }
+      try {
+        await connection.port.close();
+      } catch {
+        // A physically disconnected port may already be closed.
+      }
+    })();
+    return connection.closePromise;
+  }
+
+  async function disconnect(connection: SerialConnection | null = connectionRef.current) {
+    if (!connection) return;
+    const generation = generationRef.current;
+    connection.stopped = true;
+    if (connectionRef.current === connection) stopRef.current = true;
+
+    if (connection.reader) {
+      try {
+        await connection.reader.cancel();
+      } catch {
+        // Cancellation can fail if the cable was already disconnected.
+      }
+    }
+    if (connection.readLoop) await connection.readLoop;
+    await closeResources(connection);
+    if (mountedRef.current && generation === generationRef.current && !connectionRef.current) {
+      setConnected(false);
+    }
+  }
+
+  useEffect(() => {
+    mountedRef.current = true;
+    return () => {
+      mountedRef.current = false;
+      generationRef.current += 1;
+      stopRef.current = true;
+      void disconnect();
+    };
+  }, []);
+
   const connect = async () => {
     if (!hasSerialSupport()) return;
+    const generation = ++generationRef.current;
+    stopRef.current = false;
+    bufferRef.current = '';
+    decoderRef.current = new TextDecoder();
     setConnecting(true);
     setError(null);
+
+    let connection: SerialConnection | null = null;
     try {
       const port = await (navigator as NavigatorWithSerial).serial!.requestPort();
+      if (generation !== generationRef.current) return;
       await port.open({ baudRate: BAUD_RATE });
-      portRef.current = port;
-      writerRef.current = port.writable!.getWriter();
-      const reader = port.readable!.getReader();
-      readerRef.current = reader;
+      if (generation !== generationRef.current) {
+        try {
+          await port.close();
+        } catch {
+          // The port may already be closed after unmount.
+        }
+        return;
+      }
+
+      connection = {
+        port,
+        reader: null,
+        writer: null,
+        readLoop: null,
+        disconnectListener: null,
+        closePromise: null,
+        stopped: false,
+      };
+      connectionRef.current = connection;
+      connection.writer = port.writable!.getWriter();
+      connection.reader = port.readable!.getReader();
+
+      const onDisconnect = () => {
+        if (connectionRef.current !== connection) return;
+        setConnected(false);
+        setError(t('deviceDisconnected'));
+        void disconnect(connection);
+      };
+      connection.disconnectListener = onDisconnect;
+      port.addEventListener('disconnect', onDisconnect);
+
       setConnected(true);
-      void readLoop(reader);
+      connection.readLoop = readLoop(connection);
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err));
+      if (generation === generationRef.current) stopRef.current = true;
+      if (connection) {
+        connection.stopped = true;
+        await closeResources(connection);
+      }
+      if (mountedRef.current && generation === generationRef.current) {
+        setConnected(false);
+        setError(err instanceof Error ? err.message : String(err));
+      }
     } finally {
-      setConnecting(false);
+      if (mountedRef.current && generation === generationRef.current) setConnecting(false);
     }
   };
 
-  const readLoop = async (reader: ReadableStreamDefaultReader<Uint8Array>) => {
+  const readLoop = async (connection: SerialConnection) => {
+    const reader = connection.reader!;
+    let readError: string | null = null;
     try {
-      while (!stopRef.current) {
+      while (!connection.stopped) {
         const { value, done } = await reader.read();
-        if (done) break;
+        if (done) {
+          if (!connection.stopped) readError = t('streamEnded');
+          break;
+        }
         if (value) {
           bufferRef.current += decoderRef.current.decode(value, { stream: true });
           const parts = bufferRef.current.split('\n');
@@ -140,45 +232,27 @@ export function WebSerialPanel() {
           }
         }
       }
-    } catch {
-      // Port closed or read error; not fatal for the UI.
+    } catch (err) {
+      if (!connection.stopped) readError = err instanceof Error ? err.message : String(err);
     }
-  };
 
-  const disconnect = async () => {
-    stopRef.current = true;
-    if (readerRef.current) {
-      try {
-        readerRef.current.releaseLock();
-      } catch {
-        // noop
+    if (readError) {
+      connection.stopped = true;
+      if (mountedRef.current && connectionRef.current === connection) {
+        stopRef.current = true;
+        setConnected(false);
+        setError(readError);
       }
-      readerRef.current = null;
+      await closeResources(connection);
     }
-    if (writerRef.current) {
-      try {
-        writerRef.current.releaseLock();
-      } catch {
-        // noop
-      }
-      writerRef.current = null;
-    }
-    if (portRef.current) {
-      try {
-        await portRef.current.close();
-      } catch {
-        // noop
-      }
-      portRef.current = null;
-    }
-    setConnected(false);
   };
 
   const sendCommand = async (command: string) => {
-    if (!writerRef.current) return;
+    const writer = connectionRef.current?.writer;
+    if (!writer) return;
     const data = new TextEncoder().encode(command + '\n');
     try {
-      await writerRef.current.write(data);
+      await writer.write(data);
       appendLine(`> ${command}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -208,7 +282,9 @@ export function WebSerialPanel() {
             <button
               type="button"
               className="webserial-btn webserial-btn-disconnect"
-              onClick={disconnect}
+              onClick={() => {
+                void disconnect();
+              }}
             >
               {t('disconnect')}
             </button>
